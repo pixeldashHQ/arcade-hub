@@ -390,13 +390,26 @@ body :is(button,a,[role="button"],.game):focus:not(:focus-visible){outline:none!
 }
 @media(max-width:380px){.subway-mobile button{font-size:10px!important}.player-actions button{font-size:10px!important;padding:8px!important}.animal-hud{grid-template-columns:1fr 1fr}.cake-main{padding-left:0;padding-right:0}}
 
-/* GTA 7 app-cover artwork only — leave the main PIXEL DASH logo unchanged */
+/* Original Street Rider 3D cover artwork */
+.rider-cover{background:radial-gradient(circle at 50% 55%,#e28b39,#354d62 60%,#111a2c)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;position:relative;isolation:isolate}.rider-cover:before{content:"";position:absolute;inset:48% -15% -25%;background:repeating-linear-gradient(90deg,transparent 0 28px,#d6e5e633 29px 31px);transform:perspective(100px) rotateX(30deg);z-index:-1}.rider-cover-bike{font-size:78px;filter:drop-shadow(0 12px 8px #111b);transform:rotate(-9deg)}.rider-cover>b{font-size:20px;letter-spacing:2px;text-shadow:0 3px 8px #000}.rider-cover>small{font-size:9px;letter-spacing:3px;color:#fff2cf}
 .gta7-cover{position:relative!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden;background:linear-gradient(160deg,#263e43 0%,#182b35 48%,#080f1b 100%)!important;font-size:initial!important;isolation:isolate}
 .gta7-cover:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#f4c36b18,transparent 48%,#050a13a8);z-index:-1}
 .gta7-cover-city{position:absolute;inset:28% 0 0;background:linear-gradient(90deg,transparent 0 4%,#101c27 4% 13%,transparent 13% 17%,#172431 17% 29%,transparent 29% 34%,#101c27 34% 48%,transparent 48% 53%,#1a2934 53% 68%,transparent 68% 73%,#111e29 73% 88%,transparent 88%);opacity:.95;z-index:-1}
 .gta7-cover-wordmark{display:flex;align-items:center;gap:5px;font-weight:1000;line-height:.9;letter-spacing:-4px;text-shadow:0 4px 0 #10151b,0 7px 16px #000b;transform:skew(-5deg);font-size:clamp(42px,7vw,62px);color:#fff}
 .gta7-cover-wordmark b{font-size:1.12em;color:#f3c84d;-webkit-text-stroke:1px #222;letter-spacing:-5px}
 .gta7-cover>small{font-size:9px;font-weight:900;letter-spacing:4px;color:#dce6e5;text-shadow:0 2px 5px #000;margin-top:6px}
+
+.rider-wrap{position:relative;max-width:1100px;margin:auto;border:1px solid #ffffff30;border-radius:14px;overflow:hidden;background:#a8c8d4;color:#fff;text-align:left;box-shadow:0 16px 40px #0008}
+#srCanvasHost canvas{display:block;width:100%;height:auto;touch-action:none}
+.rider-hud{position:absolute;z-index:2;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;text-shadow:0 2px 5px #000}
+.rider-hud>div:first-child>b{font-size:clamp(16px,3vw,24px);letter-spacing:1px}.rider-hud small{display:block;font-size:8px;letter-spacing:2px}.rider-stats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.rider-stats span{background:#101b2dcc;padding:7px 9px;border-radius:7px;font-size:9px;font-weight:900}.rider-stats b{color:#ffe18b}
+.rider-message{position:absolute;top:62px;left:12px;right:12px;text-align:center;font-size:11px;font-weight:900;letter-spacing:1px;text-shadow:0 2px 5px #000;pointer-events:none}
+.rider-controls,.rider-bottom{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;padding:10px;background:#101827}
+.rider-wrap button{background:#34445c;color:#fff;border:1px solid #ffffff38;border-radius:8px;padding:11px 13px;font-weight:900;font-size:11px;touch-action:none;cursor:pointer}.rider-wrap button:active{background:#8964df}
+.rider-bottom{background:#151f31}.rider-bottom span{font-size:10px;color:#b8c5d8}
+.sr-garage{padding:15px;background:#111827;text-align:center}.sr-garage p{font-size:12px;color:#b9c4d7}.sr-garage #srBikeChoices{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px}.sr-garage[hidden]{display:none}
+@media(max-width:600px){.rider-hud{top:6px;left:7px;right:7px}.rider-stats{gap:3px}.rider-stats span{font-size:8px;padding:5px}.rider-message{top:58px;font-size:9px}.rider-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:7px}.rider-wrap button{padding:12px 4px;font-size:10px}.rider-bottom span{width:100%;text-align:center;line-height:1.4}}
+
 </style>
 <style>.art-subway{background:linear-gradient(160deg,#67d9ff,#2678c8 58%,#19365d)!important}.subway-art{font-size:94px;filter:drop-shadow(0 13px 8px #07172b99);transform:rotate(-13deg)}
 .subway-wrap{position:relative;max-width:850px;margin:auto;border-radius:16px;overflow:hidden;background:#58c7f0;border:2px solid #8deaff;box-shadow:0 16px 40px #0006}.subway-wrap canvas{width:100%;height:auto;display:block;margin:0!important;touch-action:none}
@@ -471,7 +484,7 @@ body :is(button,a,[role="button"],.game):focus:not(:focus-visible){outline:none!
 <div class="game" data-category="Arcade" data-name="Beat Drop" onclick="play('new-beat')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#203e59,#111a2d);font-size:48px">🎵<span class="art-label">RHYTHM / 16</span></div><h3>BEAT DROP</h3><p>MUSIC · Hit the notes on time</p></div>
 <div class="game" data-category="Arcade" data-name="Maze Runner" onclick="play('new-maze')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#203e59,#111a2d);font-size:48px">🧭<span class="art-label">LABYRINTH / 17</span></div><h3>MAZE RUNNER</h3><p>PUZZLE · Find the exit before time runs out</p></div>
 </div>
-<div class="game" data-category="Adventure" data-name="GTA 7" onclick="play('gta7')"><div class="thumb gta7-cover"><div class="gta7-cover-city"></div><div class="gta7-cover-wordmark"><span>GTA</span><b>7</b></div><small>WESTSIDE CITY</small><span class="art-label">OPEN WORLD / 3D</span></div><h3>GTA 7</h3><p>EXPLORE · COMPLETE MISSIONS · UNLOCK GADGETS</p></div>
+<div class="game" data-category="Racing" data-name="Street Rider 3D" onclick="play('streetrider')"><div class="thumb rider-cover"><div class="rider-cover-bike">🏍️</div><b>STREET RIDER</b><small>3D STUNT PARK</small><span class="art-label">RIDE • TRICK • REPEAT</span></div><h3>STREET RIDER 3D</h3><p>WHEELIES · STUNTS · RAMPS · CUSTOM BIKES</p></div>
 <div id="player">
 <div class="player-top"><h2 id="gameTitle">Game</h2><div class="player-actions"><button class="secondary" onclick="toggleFullscreen()" id="fullscreenBtn">⛶ Fullscreen</button><button class="secondary" onclick="closeGame()">← Back to games</button></div></div>
 <div id="gameArea"></div>
@@ -609,7 +622,7 @@ function play(g){
 activeGameId=g;globalGameSfx(560);
 if(gtaCleanup){gtaCleanup();gtaCleanup=null;}if(arcadeCleanup){arcadeCleanup();arcadeCleanup=null;}if(jumpyCleanup){jumpyCleanup();jumpyCleanup=null;}if(miniCleanup){miniCleanup();miniCleanup=null;}if(neonCleanup){neonCleanup();neonCleanup=null;}if(reactionCleanup){reactionCleanup();reactionCleanup=null;}if(cakeCleanup){cakeCleanup();cakeCleanup=null;}if(subwayCleanup){subwayCleanup();subwayCleanup=null;}if(animalCleanup){animalCleanup();animalCleanup=null;}
 const area=document.getElementById('gameArea'),title=document.getElementById('gameTitle');document.body.classList.add('game-mode');document.getElementById('player').style.display='flex';
-if(g==='gta7'){title.innerText='🚘 GTA 7';startGTA7(area);return;}
+if(g==='streetrider'){title.innerText='🏍️ STREET RIDER 3D';startStreetRider(area);return;}
 if(g.startsWith('new-')){const id=g.slice(4),names={breakout:'Brick Breaker',mole:'Whack-a-Mole',asteroid:'Asteroid Escape',beat:'Beat Drop',maze:'Maze Runner',colors:'Color Clash'};title.innerText='🎮 '+names[id];startNewGame(area,id);return;}
 if(g.startsWith('arc-')){const mode=g.slice(4),names={"run":"Neon Rush","pulse":"Pulse Jumper","sky":"Skybound","drift":"Drift Circuit","goal":"Goal Rush","wave":"Wave Rider","orbit":"Orbit Dodge","tower":"Tower Climber","hoop":"Hoop Hero","rocket":"Rocket Rally"};title.innerText='🎮 '+(names[mode]||'Arcade Game');startArcadeGame(area,mode);return;}
 if(g.startsWith('mini-')){const mode=g.slice(5);title.innerText='🎮 '+({block:'Block Blitz',jelly:'Jelly Jumble',pipe:'Pipe Panic',coin:'Coin Cascade',parking:'Parking Panic',stack:'Stack Tower',bubble:'Bubble Popper',mine:'Mine Maze',fruit:'Fruit Merge',memory:'Memory Monsters'}[mode]||'Mini Game');startMiniArcade(area,mode);return;}
@@ -892,129 +905,72 @@ animalCleanup=()=>{alive=false;clearInterval(spawnTimer);clearInterval(tickTimer
 }
 
 
-function startGTA7(area){
- if(!window.THREE){area.innerHTML='<h2>3D engine did not load</h2><p>Refresh the page and try again.</p>';return;}
- area.innerHTML=`<div class="gta7-wrap">
- <canvas id="gta7Canvas"></canvas>
- <div class="gta7-hud"><div class="gta7-brand">GTA <b>7</b><small>WESTSIDE CITY</small></div><div class="gta7-stats"><span>CASH <b id="gta7Cash">$0</b></span><span>REP <b id="gta7Rep">0</b></span><span>WANTED <b id="gta7Wanted">☆☆☆☆☆</b></span></div></div>
- <div class="gta7-mission" id="gta7Mission">MISSION 1: REACH THE BLUE CHECKPOINT</div>
- <div class="gta7-controls"><button data-key="left">◀</button><button data-key="forward">▲</button><button data-key="back">▼</button><button data-key="right">▶</button><button data-key="gadget">USE</button></div>
- <div class="gta7-actions"><button id="gta7Shop">GADGET SHOP</button><button id="gta7Pause">Ⅱ</button></div>
- <div class="gta7-overlay" id="gta7Overlay"><h1>GTA <b>7</b></h1><p>WELCOME TO WESTSIDE CITY</p><p>Choose your character</p><div class="gta7-select"><button data-skin="boy">BOY</button><button data-skin="girl">GIRL</button></div><p id="gta7SkinHint">Choose a skin to enter the city.</p><button id="gta7Start" disabled>ENTER CITY</button></div>
- <div class="gta7-drawer" id="gta7Drawer" hidden><div class="gta7-drawer-head"><div><h2>GADGET SHOP</h2><p id="gta7Wallet">Cash: $0</p></div><button id="gta7CloseShop">✕</button></div><div id="gta7Items" class="gta7-items"></div><p class="gta7-note">All gadgets are playful, non-lethal tools for tagging targets.</p></div>
- <div class="gta7-toast" id="gta7Toast">WASD / ARROWS TO MOVE · E TO USE GADGET</div></div>`;
- const $=id=>area.querySelector('#'+id),canvas=$('gta7Canvas');
- const scene=new THREE.Scene();scene.background=new THREE.Color(0x202c43);scene.fog=new THREE.FogExp2(0x202c43,.0048);
- const camera=new THREE.PerspectiveCamera( sixty(),1,.1,500);function sixty(){return 62;}
- const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.8));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- if(renderer.outputColorSpace!==undefined)renderer.outputColorSpace=THREE.SRGBColorSpace;else if(renderer.outputEncoding!==undefined)renderer.outputEncoding=THREE.sRGBEncoding;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.88;
- const hemi=new THREE.HemisphereLight(0x879bc2,0x10151d,.8);scene.add(hemi);
- const sun=new THREE.DirectionalLight(0xffc58a,2.35);sun.position.set(-55,75,35);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;sun.shadow.bias=-.00025;scene.add(sun);
- const fill=new THREE.PointLight(0x4779bd,32,150);fill.position.set(15,24,-25);scene.add(fill);
- const mat=(col,rough=.8,metal=0)=>new THREE.MeshStandardMaterial({color:col,roughness:rough,metalness:metal});
- const asphalt=mat(0x202832),pavement=mat(0x555b62),curb=mat(0x92918a),lane=mat(0xc6b98b),glass=mat(0x172d43,.22,.42),litGlass=mat(0xffc978,.34,.12),steel=mat(0x313d49,.55,.55),dark=mat(0x111820),gold=mat(0xffc34f,.35,.25),cyan=mat(0x36d9ff,.3,.2),green=mat(0x39d18a);
- const box=(w,h,d,m,x,y,z,parent=scene)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;};
- const ground=box(270,1,270,mat(0x202a27),0,-.65,0);
- // Dark asphalt roads with sidewalks and raised kerbs.
- for(let n=-3;n<=3;n++){
-  box(13,.16,270,asphalt,n*34,-.03,0);box(270,.16,13,asphalt,0,-.03,n*34);
-  box(17,.24,270,pavement,n*34+15,-.02,0);box(17,.24,270,pavement,n*34-15,-.02,0);
-  box(270,.24,17,pavement,0,-.02,n*34+15);box(270,.24,17,pavement,0,-.02,n*34-15);
-  for(let z=-128;z<130;z+=9){box(.13,.025,3.4,lane,n*34,.065,z);box(3.4,.025,.13,lane,z,.065,n*34);}
+function startStreetRider(area){
+ if(!window.THREE){area.innerHTML='<h2>3D engine did not load</h2><p>Refresh and try again.</p>';return;}
+ area.innerHTML='<div class="rider-wrap"><div class="rider-hud"><div><b>STREET RIDER 3D</b><small>STUNT PARK • FREE RIDE</small></div><div class="rider-stats"><span>SCORE <b id="srScore">0</b></span><span>DISTANCE <b id="srDist">0m</b></span><span>COINS <b id="srCoins">0</b></span></div></div><div id="srCanvasHost"></div><div class="rider-message" id="srMessage">HOLD THROTTLE TO RIDE • HIT RAMPS TO FLY</div><div class="rider-controls"><button data-hold="left">◀ LEAN</button><button data-hold="wheelie">WHEELIE</button><button data-hold="throttle">▲ THROTTLE</button><button data-hold="brake">BRAKE</button><button data-trick="1">BARSPIN</button><button data-trick="2">BACKFLIP</button></div><div class="rider-bottom"><button id="srGarage">GARAGE</button><button id="srReset">RESTART RUN</button><span>PC: WASD / ARROWS · X WHEELIE · SPACE JUMP · 1/2 TRICKS</span></div><div class="sr-garage" id="srGaragePanel" hidden><b>YOUR GARAGE</b><p>Choose a ride and paint. Earn coins by landing tricks.</p><div id="srBikeChoices"></div><button id="srGarageClose">BACK TO RIDING</button></div></div>';
+ const host=document.getElementById('srCanvasHost'),msg=document.getElementById('srMessage'),scoreEl=document.getElementById('srScore'),distEl=document.getElementById('srDist'),coinsEl=document.getElementById('srCoins'),garage=document.getElementById('srGaragePanel');
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9df);scene.fog=new THREE.Fog(0x9bc9df,35,155);
+ const camera=new THREE.PerspectiveCamera(62,1,.1,350);
+ let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});}catch(e){area.innerHTML='<h2>3D graphics unavailable</h2><p>Try another browser or enable hardware acceleration.</p>';return;}
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;host.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xdff5ff,0x53604b,1.45));const sun=new THREE.DirectionalLight(0xffedce,1.7);sun.position.set(-18,30,12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+ const mat=(color,rough=.7,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+ const asphalt=mat(0x303943),lineMat=mat(0xf3e9bd),grass=mat(0x547c55),concrete=mat(0x89949a),dark=mat(0x151c24),rubber=mat(0x101317),chrome=mat(0xb9c7ce,.28,.8),skin=mat(0xd6a078),jacket=mat(0x263e61),gold=mat(0xffc64b,.35,.55);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(260,340),grass);ground.rotation.x=-Math.PI/2;ground.position.set(0,-.12,-95);ground.receiveShadow=true;scene.add(ground);
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(15,330),asphalt);road.rotation.x=-Math.PI/2;road.position.set(0,0,-105);road.receiveShadow=true;scene.add(road);
+ for(let x of [-7.25,7.25]){const edge=new THREE.Mesh(new THREE.BoxGeometry(.12,.035,330),lineMat);edge.position.set(x,.025,-105);scene.add(edge);}
+ for(let z=-260;z<20;z+=12){const dash=new THREE.Mesh(new THREE.BoxGeometry(.13,.025,4),lineMat);dash.position.set(0,.03,z);scene.add(dash);}
+ const scenery=[];
+ for(let i=0;i<42;i++){let side=i%2?1:-1,z=-i*7-12;const w=4+Math.random()*5,h=5+Math.random()*17;const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,w*.8),mat([0x667786,0x8d8375,0x596d79,0xa18d79][i%4]));b.position.set(side*(12+w/2),h/2-.1,z);b.castShadow=true;b.receiveShadow=true;scene.add(b);scenery.push(b);
+ for(let y=1.5;y<h-1;y+=2.3)for(let x=-w/2+.7;x<w/2-.3;x+=1.5){const win=new THREE.Mesh(new THREE.BoxGeometry(.7,.85,.045),mat(i%3?0x9bc8d5:0xf0d18a,.35));win.position.set(b.position.x+x,y,z+w*.405);scene.add(win);}
  }
- // Detailed city blocks: textured facades, window frames, lit interiors, roof equipment.
- const facadeColors=[0x424d59,0x66594f,0x3d5360,0x625b58,0x4c5961,0x695c50,0x3b4855,0x595e61];
- for(let gx=-3;gx<=2;gx++)for(let gz=-3;gz<=2;gz++){
-  const cx=gx*34+17,cz=gz*34+17,seed=Math.abs(gx*31+gz*17),w=13+(seed%5),d=13+((seed*3)%5),floors=3+(seed%5),h=floors*3.3;
-  const base=box(w,h,d,mat(facadeColors[seed%facadeColors.length]),cx,h/2-.05,cz);
-  box(w+.55,.28,d+.55,steel,cx,h-.08,cz);
-  // front and side facade window grids, with dark inset and occasional warm lit rooms
-  for(let floor=0;floor<floors;floor++)for(let ix=0;ix<Math.max(2,Math.floor(w/2.5));ix++){
-   const wx=cx-w/2+1.35+ix*2.35,wy=1.35+floor*3.15;
-   const wm=((ix+floor+seed)%4===0)?litGlass:glass;
-   box(1.35,1.45,.11,dark,wx,wy,cz-d/2-.07);box(1.12,1.2,.07,wm,wx,wy,cz-d/2-.15);
-   box(.055,1.4,.08,steel,wx,wy,cz-d/2-.2);box(1.38,.07,.08,steel,wx,wy,cz-d/2-.2);
-   const sz=cx+d/2+.08;
-   box(.11,1.45,1.35,dark,sz,wy,cz-d/2+1.35+ix*2.2);
-   box(.07,1.2,1.12,wm,sz+.08,wy,cz-d/2+1.35+ix*2.2);
-  }
-  // Ground-floor shopfronts and awnings.
-  box(w*.72,2.5,.18,mat(0x182733),cx,1.35,cz-d/2-.18);
-  box(w*.78,.24,.8,mat([0x9b493e,0x315d76,0x8a713b][seed%3]),cx,2.75,cz-d/2-.45);
-  box(w*.85,.35,d*.82,mat(0x303a43),cx,h+.18,cz);
-  for(let k=0;k<2+(seed%3);k++){const vent=box(1.1,.65,.8,steel,cx-w/2+2+k*2.4,h+.65,cz);box(1.2,.08,.9,dark,vent.position.x,h+1,cz);}
-  // occasional rooftop water tank
-  if(seed%2===0){const tank=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,1.7,12),steel);tank.position.set(cx+w*.22,h+1.1,cz);tank.castShadow=true;scene.add(tank);}
+ const ramps=[];for(let i=0;i<9;i++){const ramp=new THREE.Mesh(new THREE.BoxGeometry(5,.55,5),mat(i%2?0x3d7289:0x597d91));ramp.position.set((i%3-1)*3,.22,-26-i*29);ramp.rotation.x=-.22;ramp.castShadow=true;scene.add(ramp);ramps.push(ramp);}
+ function rod(parent,a,b,r,material){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(vb,va),m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),9),material);m.position.copy(va).add(vb).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;parent.add(m);return m;}
+ let bikeColor=0xe34d38,bikeType='STREET 250',coins=Number(localStorage.getItem('pdStreetCoins')||0),score=0,distance=0,speed=0,air=0,airTime=0,wheelie=0,lean=0,spin=0,flip=0,run=0,raf=0,last=0,alive=true,started=true,combo=0,keys={},holds={},bike=null;
+ function makeBike(){if(bike)scene.remove(bike);bike=new THREE.Group();scene.add(bike);const paint=mat(bikeColor,.3,.35),frame=mat(0x202a35,.35,.65);
+ const wheels=[];for(let z of [-.88,.92]){const g=new THREE.Group();const tire=new THREE.Mesh(new THREE.TorusGeometry(.39,.105,12,24),rubber);g.add(tire);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.13,16),chrome);hub.rotation.x=Math.PI/2;g.add(hub);const axle=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.22,12),gold);axle.rotation.x=Math.PI/2;g.add(axle);g.position.set(0,.43,z);g.rotation.y=Math.PI/2;g.traverse(o=>{if(o.isMesh)o.castShadow=true;});bike.add(g);wheels.push(g);}
+ rod(bike,[0,.48,.92],[0,1.12,.22],.075,paint);rod(bike,[0,.48,-.88],[0,1.12,.22],.07,paint);rod(bike,[0,1.12,.22],[0,.98,-.5],.065,frame);rod(bike,[0,.48,-.88],[0,.98,-.5],.06,frame);rod(bike,[0,1.12,.22],[0,1.2,-.58],.045,chrome);rod(bike,[0,1.2,-.58],[0,1.18,-.83],.045,chrome);rod(bike,[0,1.2,.22],[0,1.28,.52],.05,chrome);
+ const tank=new THREE.Mesh(new THREE.SphereGeometry(.31,16,12),paint);tank.scale.set(.62,.7,1.3);tank.position.set(0,1.1,-.08);tank.castShadow=true;bike.add(tank);
+ const seat=new THREE.Mesh(new THREE.BoxGeometry(.48,.13,.58),dark);seat.position.set(0,1.22,.48);bike.add(seat);
+ const exhaust=rod(bike,[.27,.63,-.38],[.27,.65,.65],.055,chrome);
+ const rider=new THREE.Group();bike.add(rider);const torso=new THREE.Mesh(new THREE.BoxGeometry(.43,.66,.3),jacket);torso.position.set(0,1.72,.18);torso.rotation.x=-.22;torso.castShadow=true;rider.add(torso);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),skin);head.position.set(0,2.18,.04);rider.add(head);const helmet=new THREE.Mesh(new THREE.SphereGeometry(.245,16,12),mat(0x202b39,.3,.35));helmet.scale.set(1, .82,1);helmet.position.set(0,2.25,.04);rider.add(helmet);
+ rod(rider,[0,1.91,.12],[-.35,1.48,-.42],.085,jacket);rod(rider,[0,1.91,.12],[.35,1.48,-.42],.085,jacket);rod(rider,[-.35,1.48,-.42],[-.12,1.27,-.7],.07,skin);rod(rider,[.35,1.48,-.42],[.12,1.27,-.7],.07,skin);
+ rod(rider,[-.14,1.48,.42],[-.18,.94,.68],.095,dark);rod(rider,[.14,1.48,.42],[.18,.94,.68],.095,dark);
+ bike.userData.wheels=wheels;bike.userData.rider=rider;bike.position.set(0,0,0);
  }
- // Street lamps, planters and trees add scale and depth.
- for(let x=-102;x<=102;x+=34)for(let z=-102;z<=102;z+=34){
-  if(Math.abs(x)<10&&Math.abs(z)<10)continue;
-  const pole=mat(0x202a33,.45,.65);box(.18,5,.18,pole,x+9,2.5,z+9);box(1.1,.14,.2,pole,x+9.45,4.9,z+9);
-  const lamp=new THREE.PointLight(0xffc77a,5,13);lamp.position.set(x+9.45,4.7,z+9);scene.add(lamp);
-  if((Math.round(x+z))%3===0){box(1.3,.7,1.3,mat(0x343f37),x-8,.35,z-8);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,2.1,7),mat(0x49382d));trunk.position.set(x-8,1.55,z-8);scene.add(trunk);const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.45,1),mat(0x294b3b));crown.position.set(x-8,3.2,z-8);crown.castShadow=true;scene.add(crown);}
- }
- // Selectable on-foot character: simple layered 3D model with separate boy/girl styling.
- const player=new THREE.Group();scene.add(player);player.position.set(0,0,5);
- let selectedSkin='boy',walkPhase=0,moveSpeed=0;
- function buildCharacter(skin){
-  while(player.children.length){const o=player.children[0];player.remove(o);if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}}
-  const shirt=mat(skin==='girl'?0xb14f91:0x287fc0,.65),trousers=mat(skin==='girl'?0x292d4b:0x252d39),skinMat=mat(0xb97852),hair=mat(skin==='girl'?0x321c1b:0x211c19),shoe=mat(0x10151b),eye=mat(0x17191c);
-  const sphere=(r,m,x,y,z,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;player.add(o);return o;};
-  const limb=(r1,r2,len,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,len,10),m);o.position.set(x,y,z);o.castShadow=true;player.add(o);return o;};
-  sphere(.34,skinMat,0,1.72,0,1,.98,.92);sphere(.35,hair,0,1.91,-.055,1.03,.58,1);
-  if(skin==='girl')sphere(.2,hair,0,1.65,.27,.85,.9,.65);
-  sphere(.045,eye,-.12,1.76,.3);sphere(.045,eye,.12,1.76,.3);
-  const torso=new THREE.Mesh(new THREE.CylinderGeometry(.31,.37,.88,12),shirt);torso.position.y=1.08;torso.castShadow=true;player.add(torso);
-  const hips=new THREE.Mesh(new THREE.BoxGeometry(.48,.22,.28),trousers);hips.position.y=.68;player.add(hips);
-  player.userData.legs=[];player.userData.arms=[];
-  for(const side of [-1,1]){
-   const leg=new THREE.Mesh(new THREE.CylinderGeometry(.12,.14,.65,10),trousers);leg.position.set(side*.16,.34,0);leg.castShadow=true;player.add(leg);player.userData.legs.push(leg);
-   const foot=new THREE.Mesh(new THREE.BoxGeometry(.23,.13,.36),shoe);foot.position.set(side*.16,.08,.08);player.add(foot);
-   const arm=new THREE.Mesh(new THREE.CylinderGeometry(.105,.12,.58,10),shirt);arm.position.set(side*.42,1.08,0);arm.rotation.z=side*-.16;arm.castShadow=true;player.add(arm);player.userData.arms.push(arm);
-  }
-  player.userData.skin=skin;
- }
- buildCharacter('boy');
- const packageMat=mat(0x27cfff,.3,.25),checkpoints=[];
- for(const p of [[0,0,-65],[65,0,-65],[65,0,65],[-68,0,65],[-68,0,-35],[0,0,0]]){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.8,.2,12,40),packageMat);ring.position.set(p[0],1.4,p[2]);ring.rotation.x=Math.PI/2;scene.add(ring);checkpoints.push(ring);}
- const coins=[];for(let i=0;i<24;i++){const a=i*2.399,r=20+(i%5)*13;const coin=new THREE.Mesh(new THREE.TorusGeometry(.55,.13,10,24),gold);coin.position.set(Math.cos(a)*r,1.2,Math.sin(a)*r);coin.rotation.x=Math.PI/2;scene.add(coin);coins.push({mesh:coin,got:false});}
- const targets=[];for(let i=0;i<7;i++){const orb=new THREE.Mesh(new THREE.IcosahedronGeometry(.8,2),mat(0xff65b7,.25,.2));orb.position.set(Math.cos(i*1.7)*52,4+((i%3)*2),Math.sin(i*1.7)*52);scene.add(orb);targets.push({mesh:orb,tagged:false});}
- const keys={},touch={left:false,right:false,forward:false,back:false};let raf=0,last=0,started=false,paused=false,cash=0,rep=0,wanted=0,mission=0,paintUnlocked=false,confettiUnlocked=false,decoyUnlocked=false,gadgetCooldown=0,toastTime=0,targetHits=0;
- const cashEl=$('gta7Cash'),repEl=$('gta7Rep'),wantedEl=$('gta7Wanted'),missionEl=$('gta7Mission'),toastEl=$('gta7Toast');
- function say(s){toastTime=3;toastEl.textContent=s;}
- function hud(){cashEl.textContent='$'+cash;repEl.textContent=rep;wantedEl.textContent='★'.repeat(wanted)+'☆'.repeat(5-wanted);}
- function updateShop(){$('gta7Wallet').textContent='Cash: $'+cash;const items=[['paint','Colour Popper','$200','Tag floating targets with harmless paint.'],['confetti','Confetti Burst','$350','Launch a colourful celebration.'],['decoy','Holo Decoy','$500','Drop a hologram to distract patrol drones.']];$('gta7Items').innerHTML='';items.forEach(([id,name,cost,desc])=>{const owned=id==='paint'?paintUnlocked:id==='confetti'?confettiUnlocked:decoyUnlocked,price=Number(cost.replace(/\D/g,'')),card=document.createElement('div');card.className='gta7-item';card.innerHTML='<b>'+name+'</b><small>'+desc+'</small><button '+(owned?'disabled':'')+'>'+(owned?'UNLOCKED':'BUY '+cost)+'</button>';card.querySelector('button').onclick=()=>{if(owned)return;if(cash<price){say('Not enough cash yet — collect tokens and complete missions.');return;}cash-=price;if(id==='paint')paintUnlocked=true;if(id==='confetti')confettiUnlocked=true;if(id==='decoy')decoyUnlocked=true;hud();updateShop();say(name+' unlocked!');};$('gta7Items').appendChild(card);});}
- function shop(open){$('gta7Drawer').hidden=!open;if(open)updateShop();}
- function setMission(){missionEl.textContent=mission===0?'MISSION 1: REACH THE BLUE CHECKPOINT':mission===1?'MISSION 2: COLLECT 5 CITY TOKENS':mission===2?'MISSION 3: TAG 3 FLOATING TARGETS':'CITY FREE ROAM: EXPLORE & EARN';}
- function useGadget(){if(!started||paused||gadgetCooldown>0)return;if(!paintUnlocked&&!confettiUnlocked&&!decoyUnlocked){say('Unlock a gadget in the shop first.');return;}gadgetCooldown=.8;const target=targets.find(t=>!t.tagged&&player.position.distanceTo(t.mesh.position)<22);if(target){target.tagged=true;target.mesh.material=green;target.mesh.scale.setScalar(1.7);targetHits++;cash+=45;rep+=10;say('Target tagged! +$45 · +10 REP');hud();}else say('No target nearby — get closer.');}
- function completeMission(){mission++;cash+=mission===1?100:mission===2?175:250;rep+=25;wanted=Math.max(0,wanted-1);hud();setMission();say('MISSION COMPLETE! Cash and reputation earned.');}
- function resetGame(){player.position.set(0,0,5);player.rotation.y=0;mission=0;cash=0;rep=0;wanted=0;targetHits=0;coins.forEach(c=>{c.got=false;c.mesh.visible=true;});targets.forEach(t=>{t.tagged=false;t.mesh.visible=true;t.mesh.scale.setScalar(1);});checkpoints.forEach((p,i)=>p.visible=i===0);hud();setMission();}
- function resize(){const w=Math.max(280,canvas.parentElement.clientWidth),h=Math.max(210,Math.min(620,w*.58));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
- function onDown(e){const k=e.key.toLowerCase();keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='e')useGadget();if(k==='escape')shop(false);}
+ makeBike();
+ const obstacles=[];for(let i=0;i<14;i++){const cone=new THREE.Mesh(new THREE.ConeGeometry(.48,1.2,8),mat(0xff8c3b));cone.position.set((i%2?1:-1)*(2.5+Math.random()*2),.6,-18-i*16);scene.add(cone);obstacles.push(cone);}
+ const clock=new THREE.Clock();
+ function resize(){const w=Math.max(300,host.clientWidth),h=Math.max(220,Math.min(570,w*.59));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ function ui(){scoreEl.textContent=Math.floor(score);distEl.textContent=Math.floor(distance)+'m';coinsEl.textContent=coins;}
+ function say(t){msg.textContent=t;}
+ function doTrick(n){if(!air)return;if(n===1){spin+=Math.PI*2;say('BARSPIN!');score+=120;}else{flip+=Math.PI*2;say('BACKFLIP!');score+=180;}}
+ function reset(){speed=0;air=0;airTime=0;wheelie=0;lean=0;spin=0;flip=0;run=0;distance=0;score=0;started=true;alive=true;bike.position.set(0,0,0);bike.rotation.set(0,0,0);ui();say('HOLD THROTTLE TO RIDE • HIT RAMPS TO FLY');}
+ function onDown(e){const k=e.key.toLowerCase();keys[k]=true;if(k===' '){e.preventDefault();if(air===0&&speed>3){air=1;airTime=0;}}if(k==='1')doTrick(1);if(k==='2')doTrick(2);}
  function onUp(e){keys[e.key.toLowerCase()]=false;}
- function animate(t){if(!started)return;raf=requestAnimationFrame(animate);const dt=Math.min(.035,(t-last)/1000||.016);last=t;if(paused||!$('gta7Drawer').hidden)return;
-  const forward=keys.w||keys.arrowup||touch.forward,back=keys.s||keys.arrowdown||touch.back,left=keys.a||keys.arrowleft||touch.left,right=keys.d||keys.arrowright||touch.right;
-  const z=(forward?1:0)-(back?1:0),x=(right?1:0)-(left?1:0),moving=!!(z||x);moveSpeed=moving?Math.min(moveSpeed+dt*9,7):Math.max(0,moveSpeed-dt*14);
-  if(moving){const angle=Math.atan2(x,z);player.rotation.y=THREE.MathUtils.lerp(player.rotation.y,angle,.18);player.translateZ(-moveSpeed*dt);player.position.x=THREE.MathUtils.clamp(player.position.x,-119,119);player.position.z=THREE.MathUtils.clamp(player.position.z,-119,119);walkPhase+=dt*10;}
-  player.userData.legs.forEach((leg,i)=>{leg.rotation.x=moving?Math.sin(walkPhase+i*Math.PI)*.55:0;});player.userData.arms.forEach((arm,i)=>{arm.rotation.x=moving?Math.sin(walkPhase+i*Math.PI)*-.42:0;});
-  if(gadgetCooldown>0)gadgetCooldown-=dt;
-  coins.forEach(c=>{c.mesh.rotation.z+=dt*1.4;if(!c.got&&player.position.distanceTo(c.mesh.position)<2.2){c.got=true;c.mesh.visible=false;cash+=25;rep+=2;hud();say('City token collected +$25');}});
-  checkpoints.forEach((p,i)=>{if(p.visible&&player.position.distanceTo(p.position)<4){p.visible=false;if(i===0&&mission===0)completeMission();else if(i===1&&mission===1)completeMission();else if(i===2&&mission===2)completeMission();const next=checkpoints.findIndex((v,j)=>j>i&&v.visible);if(next>=0)checkpoints[next].visible=true;}});
-  if(targetHits>=3&&mission===2)completeMission();
-  targets.forEach(t=>{if(t.mesh.visible){t.mesh.rotation.y+=dt*1.4;t.mesh.position.y+=Math.sin(t.mesh.rotation.y)*.002;}});
-  const behind=new THREE.Vector3(Math.sin(player.rotation.y)*8,5.3,Math.cos(player.rotation.y)*8);
-  camera.position.lerp(player.position.clone().add(behind),1-Math.pow(.001,dt));camera.lookAt(player.position.x,1.15,player.position.z);
-  if(toastTime>0){toastTime-=dt;if(toastTime<=0)toastEl.textContent='WASD / ARROWS TO MOVE · E TO USE GADGET';}
-  renderer.render(scene,camera);
+ window.addEventListener('keydown',onDown);window.addEventListener('keyup',onUp);window.addEventListener('resize',resize);
+ area.querySelectorAll('[data-hold]').forEach(b=>{const k=b.dataset.hold;const down=e=>{e.preventDefault();holds[k]=true;};const up=()=>holds[k]=false;b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);});
+ area.querySelectorAll('[data-trick]').forEach(b=>b.addEventListener('click',()=>doTrick(Number(b.dataset.trick))));
+ document.getElementById('srGarage').onclick=()=>{garage.hidden=false;};document.getElementById('srGarageClose').onclick=()=>{garage.hidden=true;};
+ document.getElementById('srReset').onclick=reset;
+ const choices=document.getElementById('srBikeChoices');[['STREET 250',0xe34d38,0],['TRACK 600',0x39a8d8,90],['NIGHT RIDER',0x9b75ed,180],['GOLDEN MX',0xe8b84d,280]].forEach(([name,color,cost])=>{const b=document.createElement('button');b.textContent=name+' · '+(cost?'🪙 '+cost:'FREE');b.onclick=()=>{if(coins<cost){say('NOT ENOUGH COINS — LAND MORE TRICKS!');return;}coins-=cost;bikeColor=color;bikeType=name;makeBike();ui();localStorage.setItem('pdStreetCoins',String(coins));say(name+' EQUIPPED');};choices.appendChild(b);});
+ function update(dt){const throttle=keys.w||keys.arrowup||holds.throttle,brake=keys.s||keys.arrowdown||holds.brake;const steer=(keys.a||keys.arrowleft||holds.left?-1:0)+(keys.d||keys.arrowright?1:0);if(throttle)speed=Math.min(23,speed+dt*8);else speed=Math.max(0,speed-dt*1.7);if(brake)speed=Math.max(0,speed-dt*15);distance+=speed*dt*1.7;run+=speed*dt;
+ const wantWheel=keys.x||holds.wheelie;wheelie+=( (wantWheel&&speed>4?1:0)-wheelie)*Math.min(1,dt*3.4);lean+=(steer-lean)*Math.min(1,dt*4);
+ const rampHit=ramps.some(r=>Math.abs(r.position.z+distance%260)<2.8&&Math.abs(r.position.x)<4.5);if(!air&&rampHit&&speed>8){air=1;airTime=0;bike.position.y=.25;score+=25;say('RAMP HIT! GO FOR A TRICK');}
+ if(air){airTime+=dt;bike.position.y+=dt*(speed*.34)-dt*dt*8;flip*=Math.max(0,1-dt*.45);spin*=Math.max(0,1-dt*.9);if(airTime>1.25){air=0;bike.position.y=0;const reward=Math.floor(airTime*70)+(Math.abs(flip)>5?180:0)+(Math.abs(spin)>5?120:0);score+=reward;coins+=Math.max(1,Math.floor(reward/90));localStorage.setItem('pdStreetCoins',String(coins));say('CLEAN LANDING! +'+reward+' POINTS');ui();}}
+ bike.position.z=0;bike.rotation.z=-lean*.22;bike.rotation.x=air?Math.sin(airTime*2.2)*.22+flip:wheelie*.34;bike.userData.wheels.forEach(w=>w.rotation.z-=speed*dt*1.7);
+ obstacles.forEach((o,i)=>{o.position.z+=speed*dt*1.7;if(o.position.z>8)o.position.z=-210-i*4;});
+ ramps.forEach((r,i)=>{r.position.z+=speed*dt*1.7;if(r.position.z>12)r.position.z=-245-i*27;});
+ scenery.forEach(b=>{b.position.z+=speed*dt*1.7;if(b.position.z>22)b.position.z-=290;});
+ camera.position.lerp(new THREE.Vector3(lean*1.5,4.2+wheelie*.4,8.5),Math.min(1,dt*3));camera.lookAt(lean*.6,1.1+bike.position.y,-7);ui();
  }
- area.querySelectorAll('[data-skin]').forEach(btn=>btn.onclick=()=>{selectedSkin=btn.dataset.skin;buildCharacter(selectedSkin);area.querySelectorAll('[data-skin]').forEach(b=>b.classList.toggle('selected',b===btn));$('gta7SkinHint').textContent=(selectedSkin==='boy'?'Boy':'Girl')+' character selected.';$('gta7Start').disabled=false;});
- $('gta7Start').onclick=()=>{$('gta7Overlay').style.display='none';started=true;last=performance.now();raf=requestAnimationFrame(animate);say('Welcome to Westside City. Find the blue checkpoint.');};
- $('gta7Shop').onclick=()=>shop(true);$('gta7CloseShop').onclick=()=>shop(false);$('gta7Pause').onclick=()=>{paused=!paused;$('gta7Pause').textContent=paused?'▶':'Ⅱ';say(paused?'Paused':'Back in the city!');};
- area.querySelectorAll('.gta7-controls button').forEach(btn=>{const k=btn.dataset.key,down=e=>{e.preventDefault();touch[k]=true;if(k==='gadget')useGadget();},up=e=>{e.preventDefault();touch[k]=false;};btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointerleave',up);btn.addEventListener('pointercancel',up);});
- window.addEventListener('keydown',onDown);window.addEventListener('keyup',onUp);window.addEventListener('resize',resize);document.addEventListener('fullscreenchange',resize);resize();camera.position.set(0,6,14);camera.lookAt(0,1,5);renderer.render(scene,camera);hud();setMission();
- gtaCleanup=()=>{started=false;cancelAnimationFrame(raf);window.removeEventListener('keydown',onDown);window.removeEventListener('keyup',onUp);window.removeEventListener('resize',resize);document.removeEventListener('fullscreenchange',resize);renderer.dispose();scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});};
+ function render(t){if(!alive)return;const dt=Math.min(.04,(t-last)/1000||.016);last=t;update(dt);renderer.render(scene,camera);raf=requestAnimationFrame(render);}
+ resize();camera.position.set(0,4.2,8.5);camera.lookAt(0,1,-7);last=performance.now();raf=requestAnimationFrame(render);
+ gtaCleanup=()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('keydown',onDown);window.removeEventListener('keyup',onUp);window.removeEventListener('resize',resize);renderer.dispose();scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});};
 }
+
+
 function startSubway(area){
 if(!window.THREE){area.innerHTML='<h2>3D engine did not load</h2><p>Refresh and try again.</p>';return;}
 area.innerHTML='<div class="subway-wrap"><canvas id="subwayCanvas" width="900" height="540"></canvas><div class="subway-mobile" id="subwayMobile"><button data-act="left" aria-label="Move left">◀</button><button data-act="right" aria-label="Move right">▶</button><button data-act="jump" aria-label="Jump">⬆ JUMP</button><button data-act="slide" aria-label="Duck">⬇ DUCK</button><button data-act="skate" aria-label="Skate boost">⚡</button></div><div class="subway-hud"><div class="subway-pill">SCORE <b id="subwayScore">0</b> · x<b id="subwayMulti">1</b></div><div class="subway-pill">🪙 <b id="subwayCoins">0</b> · 🔑 <b id="subwayKeys">0</b></div></div><div class="subway-actions"><button id="subwayShop">SHOP</button><button id="subwayPause">Ⅱ</button><button id="subwayMute">🔊</button></div><div class="subway-drawer" id="subwayDrawer" hidden><div class="subway-shop-top"><div><h3>CHARACTER SHOP</h3><p>Unlock new skaters with coins from your runs.</p></div><button id="subwayCloseDrawer">✕ CLOSE</button></div><div id="subwayWallet"></div><div id="subwaySkinGrid" class="subway-skin-grid"></div><p class="subway-shop-note">Characters are saved to this device.</p></div><div class="subway-overlay" id="subwayOverlay"><h1 class="subway-logo">SUBWAY<br>SKATERS!</h1><p>RUN THE CITY. DODGE THE TRAINS. OWN THE TRACKS.</p><p>← → / A D switch · ↑ / W jump · ↓ / S slide · Space skate</p><button id="subwayStart">TAP TO PLAY</button></div></div><p class="subway-help">Keyboard: A/D or arrows · W/↑ jump · S/↓ slide · Space hover-skate · Swipe on mobile</p>';
