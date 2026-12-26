@@ -1070,10 +1070,11 @@ function startMiniArcade(area,mode){
   if(mode==='memory'&&!memoryLock){let i=Math.floor((y-85)/110)*4+Math.floor((x-165)/150);if(i>=0&&i<16&&!objects.includes(i)&&!selected.includes(i)){selected.push(i);if(selected.length===2){turn++;if(grid[selected[0]]===grid[selected[1]]){objects.push(...selected);add(50);selected=[];if(objects.length===16){$('mgStatus').textContent='All monsters matched! Amazing!';add(200);}}else{memoryLock=true;setTimeout(()=>{selected=[];memoryLock=false;},650);}}}}
  }
  function pointerPos(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
- canvas.addEventListener('pointerdown',e=>{let p=pointerPos(e);pointer=p;pointer.down=true;if(mode==='block'){let col=Math.floor((p.x-230)/44);if(col>=0&&col<10){let b=objects[0];while(b&&b.x!==col&&!collideBlock(b,b.x+(col>b.x?1:-1),b.y))b.x+=col>b.x?1:-1;}}else clickAt(p.x,p.y, e.button);});
- canvas.addEventListener('pointermove',e=>{let p=pointerPos(e);pointer=p;if(mode==='coin'&&pointer.down)player.x=clamp(p.x,55,845);});
- canvas.addEventListener('pointerup',()=>pointer.down=false);
- canvas.addEventListener('contextmenu',e=>{e.preventDefault();let p=pointerPos(e);clickAt(p.x,p.y,2);});
+ const pointerDown=e=>{let p=pointerPos(e);pointer=p;pointer.down=true;if(mode==='block'){let col=Math.floor((p.x-230)/44);if(col>=0&&col<10){let b=objects[0];while(b&&b.x!==col&&!collideBlock(b,b.x+(col>b.x?1:-1),b.y))b.x+=col>b.x?1:-1;}}else clickAt(p.x,p.y,e.button);};
+ const pointerMove=e=>{let p=pointerPos(e);pointer=p;if(mode==='coin'&&pointer.down)player.x=clamp(p.x,55,845);if(mode==='parking'&&pointer.down){player.x+=(p.x-player.x)*.22;player.y+=(p.y-player.y)*.22;}};
+ canvas.addEventListener('pointerdown',pointerDown);canvas.addEventListener('pointermove',pointerMove);
+ const pointerUp=()=>pointer.down=false;canvas.addEventListener('pointerup',pointerUp);canvas.addEventListener('pointercancel',pointerUp);
+ const contextMenu=e=>{e.preventDefault();let p=pointerPos(e);clickAt(p.x,p.y,2);};canvas.addEventListener('contextmenu',contextMenu);
  const kd=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(e.code==='Space'){if(mode==='block'){let b=objects[0];while(b&&!collideBlock(b,b.x,b.y+1))b.y++;lockBlock();}if(mode==='stack')clickAt(450,250,0);}};
  const ku=e=>keys[e.code]=false;window.addEventListener('keydown',kd);window.addEventListener('keyup',ku);
  function update(dt){
@@ -1089,7 +1090,7 @@ function startMiniArcade(area,mode){
  function loop(now){if(!running)return;let dt=Math.min(.04,(now-(last||now))/1000);last=now;if(!over)update(dt);draw();raf=requestAnimationFrame(loop);}
  $('mgReset').onclick=()=>{cancelAnimationFrame(raf);resetBase();last=performance.now();raf=requestAnimationFrame(loop);};
  resetBase();last=performance.now();raf=requestAnimationFrame(loop);
- miniCleanup=()=>{running=false;cancelAnimationFrame(raf);window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);canvas.removeEventListener('pointerdown',()=>{});};
+ miniCleanup=()=>{running=false;cancelAnimationFrame(raf);window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);canvas.removeEventListener('pointerdown',pointerDown);canvas.removeEventListener('pointermove',pointerMove);canvas.removeEventListener('pointerup',pointerUp);canvas.removeEventListener('pointercancel',pointerUp);canvas.removeEventListener('contextmenu',contextMenu);};
 }
 
 function startArcadeGame(area,mode){
