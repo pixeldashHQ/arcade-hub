@@ -402,6 +402,23 @@ body :is(button,a,[role="button"],.game):focus:not(:focus-visible){outline:none!
 .santa-stage{background:linear-gradient(180deg,#183858,#d5b7a5);border:1px solid #b9d7e7;box-shadow:0 18px 48px #0007}
 #santaCanvas{width:100%;height:auto;display:block;image-rendering:auto}
 .santa-controls button{min-width:125px}
+
+/* GTA 7 open-world 3D city */
+.gta7-wrap{position:relative;width:100%;max-width:1100px;margin:auto;border:1px solid #ffffff30;border-radius:14px;overflow:hidden;background:#111c29;box-shadow:0 16px 40px #0008;color:#fff;text-align:left}
+#gta7Canvas{display:block;width:100%;height:auto;margin:0!important;touch-action:none}
+.gta7-hud{position:absolute;z-index:3;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+.gta7-brand{font-size:28px;font-weight:1000;letter-spacing:-2px;text-shadow:0 3px 8px #000}.gta7-brand b,.gta7-overlay h1 b{color:#ffcf4e}.gta7-brand small{display:block;font-size:8px;letter-spacing:3px;color:#d9e9ed}
+.gta7-stats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.gta7-stats span{background:#07131bdc;border:1px solid #ffffff55;border-radius:8px;padding:7px 9px;font-size:9px;font-weight:900;letter-spacing:1px}.gta7-stats b{display:block;color:#ffe17a;font-size:14px;margin-top:3px}
+.gta7-mission{position:absolute;z-index:3;top:76px;left:50%;transform:translateX(-50%);padding:8px 12px;border-radius:8px;background:#07131bdc;border:1px solid #ffffff44;font-size:10px;font-weight:950;letter-spacing:.8px;text-align:center;max-width:90%}
+.gta7-controls{position:absolute;z-index:4;bottom:12px;left:12px;display:flex;gap:6px}.gta7-controls button,.gta7-actions button{min-width:0!important;padding:10px 13px!important;background:#102333e8!important;border:1px solid #ffffff66!important;border-radius:9px!important;color:#fff!important;font-size:10px!important;font-weight:950}
+.gta7-actions{position:absolute;z-index:4;right:12px;bottom:12px;display:flex;gap:6px}
+.gta7-overlay{position:absolute;z-index:6;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(135deg,#071725df,#0b1728e8)}
+.gta7-overlay h1{font-size:clamp(50px,10vw,100px);letter-spacing:-5px;margin:0;text-shadow:0 6px 18px #000}.gta7-overlay p{max-width:540px;color:#d8e6ee;font-size:13px;line-height:1.5;margin:7px}.gta7-overlay button{margin-top:12px;background:#e8b941!important;color:#17212b!important;border:0!important;font-size:13px!important;padding:14px 26px!important}
+.gta7-drawer{position:absolute;z-index:10;inset:0;background:#101a2af5;padding:clamp(14px,3vw,30px);overflow:auto}.gta7-drawer[hidden]{display:none}.gta7-drawer-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.gta7-drawer h2{margin:0;color:#ffda70;font-size:clamp(19px,4vw,30px)}.gta7-drawer p{color:#aebbd0;font-size:12px}
+.gta7-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}.gta7-item{background:#1b2b40;border:1px solid #ffffff24;border-radius:10px;padding:12px}.gta7-item b,.gta7-item small{display:block}.gta7-item small{min-height:34px;color:#b7c8d9;font-size:11px;margin:6px 0}.gta7-item button{width:100%;min-width:0!important}.gta7-item button:disabled{background:#226b4b!important}
+.gta7-note{text-align:center}.gta7-toast{position:absolute;z-index:3;bottom:64px;left:50%;transform:translateX(-50%);background:#07131bdc;border:1px solid #ffffff40;border-radius:8px;padding:7px 10px;font-size:10px;color:#fff;text-align:center;max-width:90%;pointer-events:none}
+@media(max-width:650px){.gta7-hud{top:6px;left:6px;right:6px;flex-direction:column}.gta7-brand{font-size:20px}.gta7-stats{justify-content:flex-start}.gta7-stats span{padding:5px 7px;font-size:8px}.gta7-stats b{font-size:11px}.gta7-mission{top:76px;font-size:8px}.gta7-controls{left:6px;bottom:6px;gap:3px}.gta7-controls button,.gta7-actions button{padding:8px 7px!important;font-size:8px!important}.gta7-actions{right:6px;bottom:6px;gap:3px}.gta7-toast{bottom:51px;font-size:8px}.gta7-items{grid-template-columns:1fr}.gta7-overlay p{font-size:11px}}
+
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
@@ -446,6 +463,7 @@ body :is(button,a,[role="button"],.game):focus:not(:focus-visible){outline:none!
 <div class="game" data-category="Arcade" data-name="Beat Drop" onclick="play('new-beat')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#203e59,#111a2d);font-size:48px">🎵<span class="art-label">RHYTHM / 16</span></div><h3>BEAT DROP</h3><p>MUSIC · Hit the notes on time</p></div>
 <div class="game" data-category="Arcade" data-name="Maze Runner" onclick="play('new-maze')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#203e59,#111a2d);font-size:48px">🧭<span class="art-label">LABYRINTH / 17</span></div><h3>MAZE RUNNER</h3><p>PUZZLE · Find the exit before time runs out</p></div>
 </div>
+<div class="game" data-category="Adventure" data-name="GTA 7" onclick="play('gta7')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#344b38,#141d2b);font-size:48px">🚘<span class="art-label">OPEN WORLD / 3D</span></div><h3>GTA 7</h3><p>DRIVE · EXPLORE · COMPLETE MISSIONS · UNLOCK GADGETS</p></div>
 <div id="player">
 <div class="player-top"><h2 id="gameTitle">Game</h2><div class="player-actions"><button class="secondary" onclick="toggleFullscreen()" id="fullscreenBtn">⛶ Fullscreen</button><button class="secondary" onclick="closeGame()">← Back to games</button></div></div>
 <div id="gameArea"></div>
@@ -453,13 +471,13 @@ body :is(button,a,[role="button"],.game):focus:not(:focus-visible){outline:none!
 </main>
 <footer>© 2026 PIXEL DASH · Made for gamers 🎮</footer>
 <script>
-let currentCategory='All',neonCleanup=null,reactionCleanup=null,cakeCleanup=null,subwayCleanup=null,animalCleanup=null,miniCleanup=null,arcadeCleanup=null,activeGameId='',globalSfxCtx=null,newGamesCleanup=null,globalNoiseBuffer=null,globalSfxLast=0;
+let gtaCleanup=null,currentCategory='All',neonCleanup=null,reactionCleanup=null,cakeCleanup=null,subwayCleanup=null,animalCleanup=null,miniCleanup=null,arcadeCleanup=null,activeGameId='',globalSfxCtx=null,newGamesCleanup=null,globalNoiseBuffer=null,globalSfxLast=0;
 function globalGameSfx(freq=520){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!globalSfxCtx)globalSfxCtx=new AC();const ac=globalSfxCtx;if(ac.state==='suspended')ac.resume();const now=ac.currentTime;if(now-globalSfxLast<.035)return;globalSfxLast=now;const pitch=Math.max(90,Math.min(1100,Number(freq)||520));const master=ac.createGain();master.gain.setValueAtTime(.0001,now);master.gain.exponentialRampToValueAtTime(.055,now+.008);master.gain.exponentialRampToValueAtTime(.0001,now+.22);master.connect(ac.destination);const tone=ac.createOscillator(),toneGain=ac.createGain();tone.type='triangle';tone.frequency.setValueAtTime(pitch,now);tone.frequency.exponentialRampToValueAtTime(Math.max(55,pitch*.62),now+.16);toneGain.gain.setValueAtTime(.7,now);toneGain.connect(master);tone.connect(toneGain);tone.start(now);tone.stop(now+.23);const body=ac.createOscillator(),bodyGain=ac.createGain();body.type='sine';body.frequency.setValueAtTime(Math.max(45,pitch*.48),now);body.frequency.exponentialRampToValueAtTime(Math.max(35,pitch*.3),now+.12);bodyGain.gain.setValueAtTime(.45,now);bodyGain.connect(master);body.connect(bodyGain);body.start(now);body.stop(now+.14);if(!globalNoiseBuffer){globalNoiseBuffer=ac.createBuffer(1,Math.floor(ac.sampleRate*.18),ac.sampleRate);const d=globalNoiseBuffer.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);}const noise=ac.createBufferSource(),filter=ac.createBiquadFilter(),ng=ac.createGain();noise.buffer=globalNoiseBuffer;filter.type='lowpass';filter.frequency.setValueAtTime(Math.min(2600,pitch*3),now);ng.gain.setValueAtTime(.13,now);ng.gain.exponentialRampToValueAtTime(.0001,now+.075);noise.connect(filter);filter.connect(ng);ng.connect(master);noise.start(now);noise.stop(now+.08);}catch(e){}}
 document.addEventListener('pointerdown',e=>{if(document.body.classList.contains('game-mode')&&!activeGameId.startsWith('arc-')&&e.target.closest('#gameArea'))globalGameSfx(480);},true);
 window.addEventListener('keydown',e=>{if(document.body.classList.contains('game-mode')&&!activeGameId.startsWith('arc-')&&!e.repeat)globalGameSfx(e.code==='Space'?660:430);},true);
 function filterGames(){const q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.game').forEach(g=>g.style.display=(g.dataset.name.toLowerCase().includes(q)&&(currentCategory==='All'||g.dataset.category===currentCategory))?'block':'none');}
 function category(c,b){currentCategory=c;document.querySelectorAll('.categories button').forEach(x=>x.classList.remove('active'));b.classList.add('active');filterGames();}
-function closeGame(){activeGameId='';document.body.classList.remove('game-mode');if(miniCleanup){miniCleanup();miniCleanup=null;}if(newGamesCleanup){newGamesCleanup();newGamesCleanup=null;}if(arcadeCleanup){arcadeCleanup();arcadeCleanup=null;}if(neonCleanup){neonCleanup();neonCleanup=null;}if(reactionCleanup){reactionCleanup();reactionCleanup=null;}if(cakeCleanup){cakeCleanup();cakeCleanup=null;}if(subwayCleanup){subwayCleanup();subwayCleanup=null;}if(animalCleanup){animalCleanup();animalCleanup=null;}if(jumpyCleanup){jumpyCleanup();jumpyCleanup=null;}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});document.getElementById('player').style.display='none';document.getElementById('games').scrollIntoView();}
+function closeGame(){activeGameId='';if(gtaCleanup){gtaCleanup();gtaCleanup=null;}document.body.classList.remove('game-mode');if(miniCleanup){miniCleanup();miniCleanup=null;}if(newGamesCleanup){newGamesCleanup();newGamesCleanup=null;}if(arcadeCleanup){arcadeCleanup();arcadeCleanup=null;}if(neonCleanup){neonCleanup();neonCleanup=null;}if(reactionCleanup){reactionCleanup();reactionCleanup=null;}if(cakeCleanup){cakeCleanup();cakeCleanup=null;}if(subwayCleanup){subwayCleanup();subwayCleanup=null;}if(animalCleanup){animalCleanup();animalCleanup=null;}if(jumpyCleanup){jumpyCleanup();jumpyCleanup=null;}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});document.getElementById('player').style.display='none';document.getElementById('games').scrollIntoView();}
 function toggleFullscreen(){const p=document.getElementById('player');const enter=p.requestFullscreen||p.webkitRequestFullscreen||p.msRequestFullscreen;const exit=document.exitFullscreen||document.webkitExitFullscreen||document.msExitFullscreen;if(document.fullscreenElement||document.webkitFullscreenElement){if(exit){const r=exit.call(document);if(r&&r.catch)r.catch(()=>{});}return;}if(enter){const r=enter.call(p);if(r&&r.catch)r.catch(()=>{});}}
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{const b=document.getElementById('fullscreenBtn');if(b)b.innerText=(document.fullscreenElement||document.webkitFullscreenElement)?'⤢ Exit fullscreen':'⛶ Fullscreen';window.dispatchEvent(new Event('resize'));}));
 
@@ -581,8 +599,9 @@ function startNewGame(area,mode){
 
 function play(g){
 activeGameId=g;globalGameSfx(560);
-if(arcadeCleanup){arcadeCleanup();arcadeCleanup=null;}if(jumpyCleanup){jumpyCleanup();jumpyCleanup=null;}if(miniCleanup){miniCleanup();miniCleanup=null;}if(neonCleanup){neonCleanup();neonCleanup=null;}if(reactionCleanup){reactionCleanup();reactionCleanup=null;}if(cakeCleanup){cakeCleanup();cakeCleanup=null;}if(subwayCleanup){subwayCleanup();subwayCleanup=null;}if(animalCleanup){animalCleanup();animalCleanup=null;}
+if(gtaCleanup){gtaCleanup();gtaCleanup=null;}if(arcadeCleanup){arcadeCleanup();arcadeCleanup=null;}if(jumpyCleanup){jumpyCleanup();jumpyCleanup=null;}if(miniCleanup){miniCleanup();miniCleanup=null;}if(neonCleanup){neonCleanup();neonCleanup=null;}if(reactionCleanup){reactionCleanup();reactionCleanup=null;}if(cakeCleanup){cakeCleanup();cakeCleanup=null;}if(subwayCleanup){subwayCleanup();subwayCleanup=null;}if(animalCleanup){animalCleanup();animalCleanup=null;}
 const area=document.getElementById('gameArea'),title=document.getElementById('gameTitle');document.body.classList.add('game-mode');document.getElementById('player').style.display='flex';
+if(g==='gta7'){title.innerText='🚘 GTA 7';startGTA7(area);return;}
 if(g.startsWith('new-')){const id=g.slice(4),names={breakout:'Brick Breaker',mole:'Whack-a-Mole',asteroid:'Asteroid Escape',beat:'Beat Drop',maze:'Maze Runner',colors:'Color Clash'};title.innerText='🎮 '+names[id];startNewGame(area,id);return;}
 if(g.startsWith('arc-')){const mode=g.slice(4),names={"run":"Neon Rush","pulse":"Pulse Jumper","sky":"Skybound","drift":"Drift Circuit","goal":"Goal Rush","wave":"Wave Rider","orbit":"Orbit Dodge","tower":"Tower Climber","hoop":"Hoop Hero","rocket":"Rocket Rally"};title.innerText='🎮 '+(names[mode]||'Arcade Game');startArcadeGame(area,mode);return;}
 if(g.startsWith('mini-')){const mode=g.slice(5);title.innerText='🎮 '+({block:'Block Blitz',jelly:'Jelly Jumble',pipe:'Pipe Panic',coin:'Coin Cascade',parking:'Parking Panic',stack:'Stack Tower',bubble:'Bubble Popper',mine:'Mine Maze',fruit:'Fruit Merge',memory:'Memory Monsters'}[mode]||'Mini Game');startMiniArcade(area,mode);return;}
@@ -863,6 +882,101 @@ renderHud();
 weatherTimer=setInterval(()=>{weather=['Sunny','Nightfall','Storm'][Math.floor(Math.random()*3)];say('Weather event: '+weather+'!');renderHud();},30000);
 animalCleanup=()=>{alive=false;clearInterval(spawnTimer);clearInterval(tickTimer);clearInterval(weatherTimer);clearInterval(beltMoveTimer);save();};
 }
+
+function startGTA7(area){
+ if(!window.THREE){area.innerHTML='<h2>3D engine did not load</h2><p>Refresh the page and try again.</p>';return;}
+ area.innerHTML=`<div class="gta7-wrap">
+ <canvas id="gta7Canvas"></canvas>
+ <div class="gta7-hud"><div class="gta7-brand">GTA <b>7</b><small>WESTSIDE CITY</small></div><div class="gta7-stats"><span>CASH <b id="gta7Cash">$0</b></span><span>REP <b id="gta7Rep">0</b></span><span>WANTED <b id="gta7Wanted">☆☆☆☆☆</b></span></div></div>
+ <div class="gta7-mission" id="gta7Mission">MISSION: FIND THE BLUE CHECKPOINT</div>
+ <div class="gta7-controls"><button data-key="left">◀</button><button data-key="right">▶</button><button data-key="boost">BOOST</button><button data-key="gadget">GADGET</button></div>
+ <div class="gta7-actions"><button id="gta7Shop">GARAGE / GADGETS</button><button id="gta7Pause">Ⅱ</button></div>
+ <div class="gta7-overlay" id="gta7Overlay"><h1>GTA <b>7</b></h1><p>WELCOME TO WESTSIDE CITY</p><p>Explore the city, earn cash, complete missions and unlock rides & gadgets.</p><button id="gta7Start">ENTER CITY</button></div>
+ <div class="gta7-drawer" id="gta7Drawer" hidden><div class="gta7-drawer-head"><div><h2>GARAGE & GADGETS</h2><p id="gta7Wallet">Cash: $0</p></div><button id="gta7CloseShop">✕</button></div><div id="gta7Items" class="gta7-items"></div><p class="gta7-note">Gadgets are playful, non-lethal tools used to tag floating targets.</p></div>
+ <div class="gta7-toast" id="gta7Toast">WASD / ARROWS TO DRIVE · SPACE TO BOOST · E TO USE GADGET</div></div>`;
+ const $=id=>area.querySelector('#'+id),canvas=$('gta7Canvas');
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b7d2);scene.fog=new THREE.Fog(0x91b7d2,48,190);
+ const camera=new THREE.PerspectiveCamera( sixty(),1,.1,500);
+ function sixty(){return 62;}
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ if(renderer.outputColorSpace!==undefined)renderer.outputColorSpace=THREE.SRGBColorSpace;
+ else if(renderer.outputEncoding!==undefined)renderer.outputEncoding=THREE.sRGBEncoding;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+ const hemi=new THREE.HemisphereLight(0xd8edff,0x35404b,1.35);scene.add(hemi);
+ const sun=new THREE.DirectionalLight(0xffe3b8,2.1);sun.position.set(-45,70,35);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;scene.add(sun);
+ const mat=(col,rough=.82,metal=0)=>new THREE.MeshStandardMaterial({color:col,roughness:rough,metalness:metal});
+ const road=mat(0x303843),sidewalk=mat(0x9aa0a1),line=mat(0xf3d982),glass=mat(0x47758b,.28,.25),concrete=mat(0x777d83),white=mat(0xe7e4dc),dark=mat(0x17212b),rubber=mat(0x111419),blue=mat(0x238fe5,.35,.15),gold=mat(0xffd34e,.35,.15),green=mat(0x40bf83);
+ const box=(w,h,d,m,x,y,z,parent=scene)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;};
+ const ground=box(260,.8,260,mat(0x526a55),0,-.55,0);ground.receiveShadow=true;
+ // City blocks: broad cross roads, pavements, varied towers and shopfronts.
+ for(let gx=-3;gx<=3;gx++)for(let gz=-3;gz<=3;gz++){
+  const cx=gx*34,cz=gz*34;
+  box(25,.18,25,sidewalk,cx,.02,cz);
+  const h=8+((Math.abs(gx*17+gz*29)%7)*3.1);
+  const w=12+(Math.abs(gx*13+gz*7)%7),d=12+(Math.abs(gx*5-gz*19)%7);
+  const colors=[0x9b8f80,0x697b88,0x9c9b91,0x6c7770,0x82758a,0x9d795f];
+  const building=box(w,h,d,mat(colors[Math.abs(gx*11+gz*3)%colors.length]),cx,.1+h/2,cz);
+  box(w*.82,.18,d*.82,mat(0x444d56),cx,.2+h,cz);
+  // rows of reflective windows on each visible side
+  for(let y=2.2;y<h-1;y+=2.5)for(let x=-w/2+1.5;x<w/2-1;x+=2.5){
+   box(1.35,1.05,.08,glass,cx+x,y,cz-d/2-.05);
+   box(.08,1.05,1.35,glass,cx+w/2+.05,y,cz+x-d/2);
+  }
+  if((gx+gz)%3===0){box(2.8,3.2,1.4,mat(0x263b43),cx,.9,cz-d/2-.7);box(3.4,.22,.2,gold,cx,2.65,cz-d/2-1.5);}
+ }
+ // Road grid and lane markings.
+ for(let n=-3;n<=3;n++){
+  box(8,.12,260,road,n*34,.03,0);box(260,.12,8,road,0,.035,n*34);
+  for(let z=-120;z<130;z+=10)box(.16,.025,4,line,n*34,.11,z);
+  for(let x=-120;x<130;x+=10)box(4,.025,.16,line,x,.11,n*34);
+ }
+ // Player vehicle with body, cabin, windows and wheels.
+ const car=new THREE.Group();scene.add(car);car.position.set(0,.35,0);
+ const body=box(2.2,.65,4.1,blue,0,.45,0,car),cabin=box(1.7,.72,2.05,mat(0x1c3447,.32,.15),0,1.1,-.25,car);
+ box(1.72,.08,1.95,glass,0,1.48,-.25,car);
+ for(const x of [-1.13,1.13])for(const z of [-1.35,1.35]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.28,16),rubber);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.12,z);wheel.castShadow=true;car.add(wheel);}
+ for(const x of [-.72,.72]){box(.34,.16,.08,mat(0xfff0c0),x,.55,-2.08,car);box(.34,.16,.08,mat(0xff5147),x,.55,2.08,car);}
+ const packageMat=mat(0x54e8ff,.4,.15),checkpoints=[];
+ for(const p of [[0,0,-65],[65,0,-65],[65,0,65],[-68,0,65],[-68,0,-35],[0,0,0]]){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.8,.22,10,32),packageMat);ring.position.set(p[0],1.1,p[2]);ring.rotation.x=Math.PI/2;scene.add(ring);checkpoints.push(ring);}
+ const coins=[];for(let i=0;i<24;i++){const a=i*2.399,r=20+(i%5)*13;const coin=new THREE.Mesh(new THREE.TorusGeometry(.62,.16,8,18),gold);coin.position.set(Math.cos(a)*r,1.25,Math.sin(a)*r);coin.rotation.x=Math.PI/2;scene.add(coin);coins.push({mesh:coin,got:false});}
+ const targets=[];for(let i=0;i<7;i++){const orb=new THREE.Mesh(new THREE.IcosahedronGeometry(.8,1),mat(0xff7bd5,.3,.2));orb.position.set(Math.cos(i*1.7)*52,4+((i%3)*2),Math.sin(i*1.7)*52);scene.add(orb);targets.push({mesh:orb,tagged:false});}
+ const keys={},touch={left:false,right:false,boost:false,gadget:false};let raf=0,last=0,started=false,paused=false,speed=0,steer=0,cash=0,rep=0,wanted=0,mission=0,paintUnlocked=false,confettiUnlocked=false,decoyUnlocked=false,boostUnlocked=false,gadgetCooldown=0,toastTime=0,toastText='Explore Westside City!',targetHits=0;
+ const cashEl=$('gta7Cash'),repEl=$('gta7Rep'),wantedEl=$('gta7Wanted'),missionEl=$('gta7Mission'),toastEl=$('gta7Toast');
+ function say(s){toastText=s;toastTime=3;toastEl.textContent=s;}
+ function hud(){cashEl.textContent='$'+cash;repEl.textContent=rep;wantedEl.textContent='★'.repeat(wanted)+'☆'.repeat(5-wanted);}
+ function updateShop(){ $('gta7Wallet').textContent='Cash: $'+cash;const items=[['boost','Turbo upgrade','$150','Unlock a faster boost.'],['paint','Colour Popper','$200','Tag floating targets with harmless paint.'],['confetti','Confetti Burst','$350','A colourful celebration gadget.'],['decoy','Holo Decoy','$500','Drop a hologram to distract the patrol drones.']];$('gta7Items').innerHTML='';items.forEach(([id,name,cost,desc])=>{const owned=id==='boost'?boostUnlocked:id==='paint'?paintUnlocked:id==='confetti'?confettiUnlocked:decoyUnlocked;const price=Number(cost.replace(/\D/g,''));const card=document.createElement('div');card.className='gta7-item';card.innerHTML='<b>'+name+'</b><small>'+desc+'</small><button '+(owned?'disabled':'')+'>'+(owned?'UNLOCKED':'BUY '+cost)+'</button>';card.querySelector('button').onclick=()=>{if(owned)return;if(cash<price){say('Not enough cash yet — collect city tokens and finish missions.');return;}cash-=price;if(id==='boost')boostUnlocked=true;if(id==='paint')paintUnlocked=true;if(id==='confetti')confettiUnlocked=true;if(id==='decoy')decoyUnlocked=true;hud();updateShop();say(name+' unlocked!');};$('gta7Items').appendChild(card);});}
+ function shop(open){$('gta7Drawer').hidden=!open;if(open)updateShop();}
+ function setMission(){missionEl.textContent=mission===0?'MISSION 1: DRIVE THROUGH THE BLUE CHECKPOINT':mission===1?'MISSION 2: COLLECT 5 CITY TOKENS':mission===2?'MISSION 3: TAG 3 FLOATING TARGETS':'CITY FREE ROAM: EXPLORE & EARN';}
+ function useGadget(){if(!started||paused||gadgetCooldown>0)return;if(!paintUnlocked&&!confettiUnlocked&&!decoyUnlocked){say('Unlock a gadget in the garage first.');return;}gadgetCooldown=.8;let target=targets.find(t=>!t.tagged&&car.position.distanceTo(t.mesh.position)<22);if(target){target.tagged=true;target.mesh.material=green;target.mesh.scale.setScalar(1.7);targetHits++;cash+=45;rep+=10;say('Target tagged! +$45 · +10 REP');}else{say('No floating target nearby — drive closer.');}}
+ function completeMission(){mission++;cash+=mission===1?100:mission===2?175:250;rep+=25;wanted=Math.max(0,wanted-1);hud();setMission();say('MISSION COMPLETE! Cash and reputation earned.');}
+ function resetGame(){car.position.set(0,.35,0);car.rotation.y=0;speed=0;mission=0;cash=0;rep=0;wanted=0;targetHits=0;coins.forEach(c=>{c.got=false;c.mesh.visible=true;});targets.forEach(t=>{t.tagged=false;t.mesh.visible=true;t.mesh.material=mat(0xff7bd5,.3,.2);t.mesh.scale.setScalar(1);});checkpoints.forEach((p,i)=>p.visible=i===0);hud();setMission();}
+ function resize(){const w=Math.max(280,canvas.parentElement.clientWidth),h=Math.max(210,Math.min(560,w*.58));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ function onDown(e){const k=e.key.toLowerCase();keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='e')useGadget();if(k==='escape')shop(false);}
+ function onUp(e){keys[e.key.toLowerCase()]=false;}
+ function animate(t){if(!started)return;raf=requestAnimationFrame(animate);const dt=Math.min(.035,(t-last)/1000||.016);last=t;if(paused||$('gta7Drawer')&&!$('gta7Drawer').hidden)return;
+  const forward=keys.w||keys.arrowup,back=keys.s||keys.arrowdown,left=keys.a||keys.arrowleft||touch.left,right=keys.d||keys.arrowright||touch.right,boost=keys[' ']||touch.boost;
+  if(forward)speed=Math.min(speed+(boost&&boostUnlocked?25:boost?12:8)*dt,boost&&boostUnlocked?34:boost?25:19);else if(back)speed=Math.max(-7,speed-13*dt);else speed*=Math.pow(.965,dt*60);
+  const turn=(left?-1:0)+(right?1:0);car.rotation.y-=turn*dt*(1.1+Math.abs(speed)*.035)*Math.sign(speed||1);car.translateZ(-speed*dt);
+  // Keep the car inside the playable city.
+  car.position.x=THREE.MathUtils.clamp(car.position.x,-116,116);car.position.z=THREE.MathUtils.clamp(car.position.z,-116,116);
+  if(boost&&boostUnlocked)speed=Math.min(speed,36);
+  if(gadgetCooldown>0)gadgetCooldown-=dt;
+  coins.forEach(c=>{if(!c.got&&car.position.distanceTo(c.mesh.position)<2.6){c.got=true;c.mesh.visible=false;cash+=25;rep+=2;hud();say('City token collected +$25');}});
+  checkpoints.forEach((p,i)=>{if(p.visible&&car.position.distanceTo(p.position)<4){p.visible=false;if(i===0&&mission===0)completeMission();else if(i===1&&mission===1)completeMission();else if(i===2&&mission===2)completeMission();const next=checkpoints.findIndex((v,j)=>j>i&&v.visible);if(next>=0)checkpoints[next].visible=true;}});
+  if(targetHits>=3&&mission===2)completeMission();
+  targets.forEach((t,i)=>{if(t.mesh.visible)t.mesh.rotation.y+=dt*1.4;});
+  camera.position.lerp(new THREE.Vector3(car.position.x+Math.sin(car.rotation.y)*10,car.position.y+8,car.position.z+Math.cos(car.rotation.y)*13),1-Math.pow(.001,dt));camera.lookAt(car.position.x,1.3,car.position.z);
+  if(toastTime>0){toastTime-=dt;if(toastTime<=0)toastEl.textContent='WASD / ARROWS DRIVE · SPACE BOOST · E GADGET';}
+  renderer.render(scene,camera);
+ }
+ $('gta7Start').onclick=()=>{$('gta7Overlay').style.display='none';started=true;last=performance.now();raf=requestAnimationFrame(animate);say('Mission 1: drive through the blue checkpoint.');};
+ $('gta7Shop').onclick=()=>shop(true);$('gta7CloseShop').onclick=()=>shop(false);$('gta7Pause').onclick=()=>{paused=!paused;$('gta7Pause').textContent=paused?'▶':'Ⅱ';say(paused?'Paused':'Back on the road!');};
+ canvas.addEventListener('pointerdown',()=>{if(!started){$('gta7Start').click();}});
+ area.querySelectorAll('.gta7-controls button').forEach(b=>{const k=b.dataset.key;const down=e=>{e.preventDefault();touch[k]=true;if(k==='gadget')useGadget();};const up=e=>{e.preventDefault();touch[k]=false;};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);});
+ window.addEventListener('keydown',onDown);window.addEventListener('keyup',onUp);window.addEventListener('resize',resize);document.addEventListener('fullscreenchange',resize);resize();camera.position.set(0,9,15);camera.lookAt(0,0,0);renderer.render(scene,camera);hud();setMission();
+ gtaCleanup=()=>{started=false;cancelAnimationFrame(raf);window.removeEventListener('keydown',onDown);window.removeEventListener('keyup',onUp);window.removeEventListener('resize',resize);document.removeEventListener('fullscreenchange',resize);renderer.dispose();scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});};
+}
+
 function startSubway(area){
 if(!window.THREE){area.innerHTML='<h2>3D engine did not load</h2><p>Refresh and try again.</p>';return;}
 area.innerHTML='<div class="subway-wrap"><canvas id="subwayCanvas" width="900" height="540"></canvas><div class="subway-mobile" id="subwayMobile"><button data-act="left" aria-label="Move left">◀</button><button data-act="right" aria-label="Move right">▶</button><button data-act="jump" aria-label="Jump">⬆ JUMP</button><button data-act="slide" aria-label="Duck">⬇ DUCK</button><button data-act="skate" aria-label="Skate boost">⚡</button></div><div class="subway-hud"><div class="subway-pill">SCORE <b id="subwayScore">0</b> · x<b id="subwayMulti">1</b></div><div class="subway-pill">🪙 <b id="subwayCoins">0</b> · 🔑 <b id="subwayKeys">0</b></div></div><div class="subway-actions"><button id="subwayShop">SHOP</button><button id="subwayPause">Ⅱ</button><button id="subwayMute">🔊</button></div><div class="subway-drawer" id="subwayDrawer" hidden><div class="subway-shop-top"><div><h3>CHARACTER SHOP</h3><p>Unlock new skaters with coins from your runs.</p></div><button id="subwayCloseDrawer">✕ CLOSE</button></div><div id="subwayWallet"></div><div id="subwaySkinGrid" class="subway-skin-grid"></div><p class="subway-shop-note">Characters are saved to this device.</p></div><div class="subway-overlay" id="subwayOverlay"><h1 class="subway-logo">SUBWAY<br>SKATERS!</h1><p>RUN THE CITY. DODGE THE TRAINS. OWN THE TRACKS.</p><p>← → / A D switch · ↑ / W jump · ↓ / S slide · Space skate</p><button id="subwayStart">TAP TO PLAY</button></div></div><p class="subway-help">Keyboard: A/D or arrows · W/↑ jump · S/↓ slide · Space hover-skate · Swipe on mobile</p>';
