@@ -920,7 +920,7 @@ function startStreetRider(area){
  function hold(id,type){let b=area.querySelector(id);b.onpointerdown=e=>{e.preventDefault();if(type==='g')gas=true;else brake=true;};['pointerup','pointerleave','pointercancel'].forEach(v=>b.addEventListener(v,()=>{if(type==='g')gas=false;else brake=false;}));}
  hold('#vtgas','g');hold('#vtbrake','b');area.querySelector('#vthome').onclick=home;
  function kd(e){if(['ArrowRight','ArrowLeft','KeyD','KeyA'].includes(e.code)){keys[e.code]=true;e.preventDefault();}}function ku(e){keys[e.code]=false;}window.addEventListener('keydown',kd);window.addEventListener('keyup',ku);
- size();draw();let ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{size();draw();}):null;if(ro)ro.observe(cv);bind();window.streetRiderCleanup=()=>{run=false;cancelAnimationFrame(raf);window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);if(ro)ro.disconnect();};
+ size();draw();let ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{size();draw();}):null;if(ro)ro.observe(cv);bind();gtaCleanup=()=>{run=false;cancelAnimationFrame(raf);window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);if(ro)ro.disconnect();};
 }
 
 
