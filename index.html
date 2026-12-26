@@ -889,7 +889,7 @@ function startGTA7(area){
  <canvas id="gta7Canvas"></canvas>
  <div class="gta7-hud"><div class="gta7-brand">GTA <b>7</b><small>WESTSIDE CITY</small></div><div class="gta7-stats"><span>CASH <b id="gta7Cash">$0</b></span><span>REP <b id="gta7Rep">0</b></span><span>WANTED <b id="gta7Wanted">☆☆☆☆☆</b></span></div></div>
  <div class="gta7-mission" id="gta7Mission">MISSION: FIND THE BLUE CHECKPOINT</div>
- <div class="gta7-controls"><button data-key="left">◀</button><button data-key="right">▶</button><button data-key="boost">BOOST</button><button data-key="gadget">GADGET</button></div>
+ <div class="gta7-controls"><button data-key="left">◀</button><button data-key="forward">DRIVE</button><button data-key="right">▶</button><button data-key="boost">BOOST</button><button data-key="gadget">GADGET</button></div>
  <div class="gta7-actions"><button id="gta7Shop">GARAGE / GADGETS</button><button id="gta7Pause">Ⅱ</button></div>
  <div class="gta7-overlay" id="gta7Overlay"><h1>GTA <b>7</b></h1><p>WELCOME TO WESTSIDE CITY</p><p>Explore the city, earn cash, complete missions and unlock rides & gadgets.</p><button id="gta7Start">ENTER CITY</button></div>
  <div class="gta7-drawer" id="gta7Drawer" hidden><div class="gta7-drawer-head"><div><h2>GARAGE & GADGETS</h2><p id="gta7Wallet">Cash: $0</p></div><button id="gta7CloseShop">✕</button></div><div id="gta7Items" class="gta7-items"></div><p class="gta7-note">Gadgets are playful, non-lethal tools used to tag floating targets.</p></div>
@@ -954,7 +954,7 @@ function startGTA7(area){
  function onDown(e){const k=e.key.toLowerCase();keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='e')useGadget();if(k==='escape')shop(false);}
  function onUp(e){keys[e.key.toLowerCase()]=false;}
  function animate(t){if(!started)return;raf=requestAnimationFrame(animate);const dt=Math.min(.035,(t-last)/1000||.016);last=t;if(paused||$('gta7Drawer')&&!$('gta7Drawer').hidden)return;
-  const forward=keys.w||keys.arrowup,back=keys.s||keys.arrowdown,left=keys.a||keys.arrowleft||touch.left,right=keys.d||keys.arrowright||touch.right,boost=keys[' ']||touch.boost;
+  const forward=keys.w||keys.arrowup||touch.forward,back=keys.s||keys.arrowdown,left=keys.a||keys.arrowleft||touch.left,right=keys.d||keys.arrowright||touch.right,boost=keys[' ']||touch.boost;
   if(forward)speed=Math.min(speed+(boost&&boostUnlocked?25:boost?12:8)*dt,boost&&boostUnlocked?34:boost?25:19);else if(back)speed=Math.max(-7,speed-13*dt);else speed*=Math.pow(.965,dt*60);
   const turn=(left?-1:0)+(right?1:0);car.rotation.y-=turn*dt*(1.1+Math.abs(speed)*.035)*Math.sign(speed||1);car.translateZ(-speed*dt);
   // Keep the car inside the playable city.
