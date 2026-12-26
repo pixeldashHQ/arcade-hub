@@ -483,6 +483,17 @@ body :is(button,a,[role="button"],.game):focus:not(:focus-visible){outline:none!
 <div class="game" data-category="Arcade" data-name="Asteroid Escape" onclick="play('new-asteroid')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#203e59,#111a2d);font-size:48px">🚀<span class="art-label">DEEP SPACE / 14</span></div><h3>ASTEROID ESCAPE</h3><p>SPACE · Survive the asteroid field</p></div>
 <div class="game" data-category="Arcade" data-name="Beat Drop" onclick="play('new-beat')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#203e59,#111a2d);font-size:48px">🎵<span class="art-label">RHYTHM / 16</span></div><h3>BEAT DROP</h3><p>MUSIC · Hit the notes on time</p></div>
 <div class="game" data-category="Arcade" data-name="Maze Runner" onclick="play('new-maze')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#203e59,#111a2d);font-size:48px">🧭<span class="art-label">LABYRINTH / 17</span></div><h3>MAZE RUNNER</h3><p>PUZZLE · Find the exit before time runs out</p></div>
+<div class="game" data-category="Arcade" data-name="Block Blitz" onclick="play('mini-block')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#263e63,#11182d);font-size:52px">🧱<span class="art-label">BLOCK PUZZLE / 18</span></div><h3>BLOCK BLITZ</h3><p>ARCADE · Drop and clear rows in a fast block puzzle.</p></div>
+<div class="game" data-category="Arcade" data-name="Jelly Jumble" onclick="play('mini-jelly')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#263e63,#11182d);font-size:52px">🟣<span class="art-label">JELLY BOUNCE / 19</span></div><h3>JELLY JUMBLE</h3><p>ARCADE · Bounce colourful jelly blobs into matching zones.</p></div>
+<div class="game" data-category="Arcade" data-name="Pipe Panic" onclick="play('mini-pipe')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#263e63,#11182d);font-size:52px">🔧<span class="art-label">PIPE PUZZLE / 20</span></div><h3>PIPE PANIC</h3><p>ARCADE · Rotate pipe pieces and connect the glowing flow.</p></div>
+<div class="game" data-category="Arcade" data-name="Coin Cascade" onclick="play('mini-coin')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#263e63,#11182d);font-size:52px">🪙<span class="art-label">COIN RUSH / 21</span></div><h3>COIN CASCADE</h3><p>ARCADE · Catch falling coins and dodge the junk.</p></div>
+<div class="game" data-category="Arcade" data-name="Parking Panic" onclick="play('mini-parking')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#263e63,#11182d);font-size:52px">🚗<span class="art-label">PARKING CHALLENGE / 22</span></div><h3>PARKING PANIC</h3><p>ARCADE · Navigate a packed car park and reach the exit.</p></div>
+<div class="game" data-category="Arcade" data-name="Stack Tower" onclick="play('mini-stack')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#263e63,#11182d);font-size:52px">🏗️<span class="art-label">PERFECT STACK / 23</span></div><h3>STACK TOWER</h3><p>ARCADE · Drop moving platforms and build the tallest tower.</p></div>
+<div class="game" data-category="Arcade" data-name="Bubble Popper" onclick="play('mini-bubble')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#263e63,#11182d);font-size:52px">🫧<span class="art-label">BUBBLE BLAST / 24</span></div><h3>BUBBLE POPPER</h3><p>ARCADE · Pop groups of matching bubbles for huge combos.</p></div>
+<div class="game" data-category="Arcade" data-name="Mine Maze" onclick="play('mini-mine')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#263e63,#11182d);font-size:52px">💎<span class="art-label">MINEFIELD / 25</span></div><h3>MINE MAZE</h3><p>ARCADE · Reveal safe tiles, collect gems and avoid hazards.</p></div>
+<div class="game" data-category="Arcade" data-name="Fruit Merge" onclick="play('mini-fruit')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#263e63,#11182d);font-size:52px">🍉<span class="art-label">FRUIT FUSION / 26</span></div><h3>FRUIT MERGE</h3><p>ARCADE · Merge matching fruit to make bigger combos.</p></div>
+<div class="game" data-category="Arcade" data-name="Memory Monsters" onclick="play('mini-memory')"><div class="thumb" style="display:grid;place-items:center;background:linear-gradient(145deg,#263e63,#11182d);font-size:52px">👾<span class="art-label">MEMORY MATCH / 27</span></div><h3>MEMORY MONSTERS</h3><p>ARCADE · Flip cards and match every monster pair.</p></div>
+
 </div>
 <div id="player">
 <div class="player-top"><h2 id="gameTitle">Game</h2><div class="player-actions"><button class="secondary" onclick="toggleFullscreen()" id="fullscreenBtn">⛶ Fullscreen</button><button class="secondary" onclick="closeGame()">← Back to games</button></div></div>
@@ -986,6 +997,100 @@ subwayCleanup=()=>{document.querySelectorAll('.subway-character-preview').forEac
 
 
 let jumpyCleanup=null;
+
+
+function startMiniArcade(area,mode){
+ const cfg={
+ block:{name:'BLOCK BLITZ',tip:'Tap a column or use ← → to move. Press SPACE to drop.'},
+ jelly:{name:'JELLY JUMBLE',tip:'Click the bouncing jellies to send them into matching colour gates.'},
+ pipe:{name:'PIPE PANIC',tip:'Click pipe tiles to rotate them. Connect the source to the exit.'},
+ coin:{name:'COIN CASCADE',tip:'Move your catcher with ← → or drag. Catch coins, avoid junk.'},
+ parking:{name:'PARKING PANIC',tip:'Use arrow keys or WASD to drive to the glowing exit.'},
+ stack:{name:'STACK TOWER',tip:'Tap or press SPACE to drop each moving platform. Perfect timing builds combos.'},
+ bubble:{name:'BUBBLE POPPER',tip:'Click groups of 2 or more matching bubbles. Bigger groups score more.'},
+ mine:{name:'MINE MAZE',tip:'Reveal tiles and collect gems. Avoid the hidden hazards. Right-click to flag.'},
+ fruit:{name:'FRUIT MERGE',tip:'Click two matching fruit to merge them into the next fruit.'},
+ memory:{name:'MEMORY MONSTERS',tip:'Flip two cards at a time and find every matching monster.'}
+ };
+ const cfgItem=cfg[mode];if(!cfgItem){area.textContent='Game unavailable.';return;}
+ area.innerHTML='<div style="max-width:940px;margin:auto;background:linear-gradient(145deg,#111d34,#080e1b);border:1px solid #ffffff22;border-radius:18px;overflow:hidden;color:white;font-family:system-ui"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;background:#ffffff09"><div><div style="font-size:10px;letter-spacing:2px;color:#8edcff;font-weight:900">PIXEL DASH · ARCADE ORIGINAL</div><b style="font-size:clamp(20px,4vw,28px)">'+cfgItem.name+'</b><div id="mgTip" style="font-size:12px;color:#bdcbe0;margin-top:3px">'+cfgItem.tip+'</div></div><div style="text-align:right;white-space:nowrap;font-size:12px;color:#b9c8df">SCORE <b id="mgScore" style="font-size:24px;color:white">0</b><br>BEST <b id="mgBest">0</b></div></div><canvas id="mgCanvas" width="900" height="540" style="display:block;width:100%;height:auto;touch-action:none;background:#101b30"></canvas><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:#ffffff08"><span id="mgStatus" style="font-size:12px;color:#ffd985">Ready when you are.</span><button id="mgReset" style="border:0;border-radius:9px;padding:9px 15px;background:#4a9eff;color:white;font-weight:900;cursor:pointer">↻ RESTART</button></div></div>';
+ const canvas=area.querySelector('#mgCanvas'),ctx=canvas.getContext('2d'),$=id=>area.querySelector('#'+id);
+ const W=900,H=540,rand=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ let score=0,best=Number(localStorage.getItem('pdMiniBest_'+mode)||0),running=true,over=false,raf=0,last=0,t=0,keys={},pointer={x:450,y:450,down:false},objects=[],particles=[],combo=0,turn=0,grid=[],selected=[],player={x:450,y:465,vx:0,vy:0},timer=0,level=1,offset=0,blockX=4,stackW=220,stackDir=1,stackY=420,stackRows=[],memoryLock=false;
+ const colors=['#ff668c','#55d9c5','#ffc857','#8c83ff','#5db2ff','#ff985d'];
+ const fruits=['🍒','🍋','🍇','🍊','🍏','🍉'];
+ const monsters=['👾','👻','🤖','🐸','🦊','🐼','🐙','🦄'];
+ $('mgBest').textContent=best;
+ function sfx(f=560){globalGameSfx(f);}
+ function add(n){score+=n;$('mgScore').textContent=score;if(score>best){best=score;$('mgBest').textContent=best;localStorage.setItem('pdMiniBest_'+mode,String(best));}sfx(450+Math.min(700,n*15));}
+ function resetBase(){score=0;over=false;running=true;t=0;turn=0;combo=0;objects=[];particles=[];selected=[];keys={};pointer={x:450,y:450,down:false};$('mgScore').textContent='0';$('mgStatus').textContent='Game on!';init();}
+ function init(){
+  if(mode==='block'){grid=Array.from({length:18},()=>Array(10).fill(0));spawnBlock();}
+  if(mode==='jelly'){objects=Array.from({length:9},(_,i)=>({x:120+(i%3)*330,y:110+Math.floor(i/3)*145,r:32,c:i%colors.length,vx:rand(-100,100),vy:rand(-50,50)}));}
+  if(mode==='pipe'){grid=Array.from({length:5},()=>Array.from({length:7},()=>({turn:Math.floor(rand(0,4)),type:Math.random()<.35?'corner':'straight'})));grid[2][0]={turn:1,type:'source'};grid[2][6]={turn:1,type:'exit'};grid[2][3]={turn:0,type:'straight'};}
+  if(mode==='coin'){player={x:450,y:470};for(let i=0;i<7;i++)spawnCoin();}
+  if(mode==='parking'){player={x:125,y:455,a:0};objects=[{x:260,y:115,w:170,h:65},{x:485,y:115,w:170,h:65},{x:260,y:260,w:170,h:65},{x:485,y:260,w:170,h:65},{x:690,y:390,w:65,h:120}];}
+  if(mode==='stack'){stackW=240;stackY=420;stackDir=1;stackRows=[{x:330,w:240,y:460}];}
+  if(mode==='bubble'){grid=Array.from({length:8},()=>Array.from({length:10},()=>Math.floor(rand(0,5))));}
+  if(mode==='mine'){grid=Array.from({length:8},()=>Array.from({length:10},()=>({mine:false,open:false,flag:false,gem:false})));let n=0;while(n<12){let cell=grid[Math.floor(rand(0,8))][Math.floor(rand(0,10))];if(!cell.mine){cell.mine=true;n++;}}for(let n=0;n<18;n++){let cell=grid[Math.floor(rand(0,8))][Math.floor(rand(0,10))];if(!cell.mine)cell.gem=true;}}
+  if(mode==='fruit'){grid=Array.from({length:6},()=>Array.from({length:7},()=>Math.floor(rand(0,4))));}
+  if(mode==='memory'){let deck=[...monsters.slice(0,8),...monsters.slice(0,8)].sort(()=>Math.random()-.5);grid=deck;}
+ }
+ function spawnBlock(){const shapes=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]]];objects=[{shape:pick(shapes),x:3,y:0,c:pick(colors)}];}
+ function spawnCoin(){objects.push({x:rand(45,855),y:rand(-300,-30),v:rand(150,260),junk:Math.random()<.27,r:15});}
+ function burst(x,y,c){for(let i=0;i<12;i++)particles.push({x,y,vx:rand(-180,180),vy:rand(-180,100),life:rand(.35,.8),c});}
+ function drawBg(){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b3151');g.addColorStop(1,'#0a1223');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);for(let i=0;i<45;i++){ctx.fillStyle='#ffffff0c';ctx.fillRect((i*193)%W,(i*89)%H,2,2);}}
+ function rr(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
+ function label(s,x,y,size=18,c='white'){ctx.fillStyle=c;ctx.font='800 '+size+'px system-ui';ctx.textAlign='center';ctx.fillText(s,x,y);}
+ function draw(){
+  drawBg();
+  if(mode==='block'){for(let y=0;y<18;y++)for(let x=0;x<10;x++)if(grid[y][x])rr(230+x*44,65+y*25,41,22,5,grid[y][x]);let b=objects[0];if(b)b.shape.forEach((row,dy)=>row.forEach((v,dx)=>{if(v)rr(230+(b.x+dx)*44,65+(b.y+dy)*25,41,22,5,b.c);}));label('CLEAR FULL ROWS',450,35,16,'#bdeaff');}
+  if(mode==='jelly'){label('BOUNCE THE JELLIES!',450,42,20,'#d9eaff');objects.forEach(o=>{ctx.save();ctx.shadowBlur=20;ctx.shadowColor=colors[o.c];ctx.fillStyle=colors[o.c];ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,7);ctx.fill();ctx.fillStyle='#ffffff77';ctx.beginPath();ctx.arc(o.x-10,o.y-10,8,0,7);ctx.fill();ctx.restore();});colors.forEach((c,i)=>{rr(70+i*155,475,110,38,12,c);label(['PINK','MINT','GOLD','PURPLE','BLUE','ORANGE'][i],125+i*155,500,12,'#111827');});}
+  if(mode==='pipe'){for(let y=0;y<5;y++)for(let x=0;x<7;x++){let p=grid[y][x],cx=225+x*75,cy=115+y*75;rr(cx-31,cy-31,62,62,10,'#263b59');ctx.save();ctx.translate(cx,cy);ctx.rotate(p.turn*Math.PI/2);ctx.strokeStyle=p.type==='source'?'#55e8c0':p.type==='exit'?'#ffd45d':'#72baff';ctx.lineWidth=13;ctx.lineCap='round';ctx.beginPath();if(p.type==='corner'){ctx.moveTo(0,0);ctx.lineTo(0,-23);ctx.lineTo(23,-23);}else{ctx.moveTo(0,-26);ctx.lineTo(0,26);}ctx.stroke();ctx.restore();}label('CONNECT LEFT TO RIGHT',450,45,18,'#cce8ff');}
+  if(mode==='coin'){rr(player.x-65,player.y-17,130,27,10,'#6fe2ff');rr(player.x-52,player.y-25,104,12,6,'#d5faff');objects.forEach(o=>{ctx.fillStyle=o.junk?'#a5aebb':'#ffd65a';ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,7);ctx.fill();label(o.junk?'✕':'$',o.x,o.y+6,16,'#5c4320');});}
+  if(mode==='parking'){objects.forEach((o,i)=>rr(o.x,o.y,o.w,o.h,10,i%2?'#53647e':'#354965'));rr(player.x-28,player.y-18,56,36,9,'#58c7ff');label('🚗',player.x,player.y+8,22);rr(790,425,65,65,14,'#2acb8d');label('EXIT',822,464,13,'#09271d');}
+  if(mode==='stack'){stackRows.forEach((o,i)=>rr(o.x, o.y, o.w,22,5,colors[i%colors.length]));rr(offset,stackY,stackW,22,5,'#f7f9ff');label('TAP TO DROP',450,60,20,'#cbeaff');}
+  if(mode==='bubble'){for(let y=0;y<8;y++)for(let x=0;x<10;x++){let v=grid[y][x];if(v===null)continue;ctx.fillStyle=colors[v];ctx.beginPath();ctx.arc(225+x*50,90+y*48,21,0,7);ctx.fill();ctx.fillStyle='#ffffff66';ctx.beginPath();ctx.arc(218+x*50,82+y*48,7,0,7);ctx.fill();}}
+  if(mode==='mine'){for(let y=0;y<8;y++)for(let x=0;x<10;x++){let a=grid[y][x],cx=225+x*46,cy=80+y*47;rr(cx-20,cy-20,40,40,7,a.open?'#30445f':'#58708e');if(a.flag)label('⚑',cx,cy+7,20,'#ffd45d');else if(a.open)label(a.mine?'✹':a.gem?'◆':'·',cx,cy+8,20,a.mine?'#ff7c8d':a.gem?'#7fffe1':'#b8c9dd');}}
+  if(mode==='fruit'){for(let y=0;y<6;y++)for(let x=0;x<7;x++)if(grid[y][x]!==null)label(fruits[grid[y][x]],250+x*65,115+y*67,32);}
+  if(mode==='memory'){grid.forEach((v,i)=>{let x=165+(i%4)*150,y=85+Math.floor(i/4)*110;rr(x,y,118,88,13,selected.includes(i)?'#385f83':'#4b5b79');label(selected.includes(i)||objects.includes(i)?v:'?',x+59,y+55,32);});}
+  particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,5,5);});ctx.globalAlpha=1;
+  if(over){rr(220,190,460,160,20,'#07101eeF');label('ROUND OVER',450,245,32);label('SCORE '+score,450,290,22,'#8fe5ff');label('PRESS RESTART TO PLAY AGAIN',450,325,14,'#d7e4f5');}
+ }
+ function collideBlock(b,x,y){for(let dy=0;dy<b.shape.length;dy++)for(let dx=0;dx<b.shape[dy].length;dx++)if(b.shape[dy][dx]){let xx=x+dx,yy=y+dy;if(xx<0||xx>=10||yy>=18||(yy>=0&&grid[yy][xx]))return true;}return false;}
+ function lockBlock(){let b=objects[0];b.shape.forEach((row,dy)=>row.forEach((v,dx)=>{if(v&&b.y+dy>=0)grid[b.y+dy][b.x+dx]=b.c;}));let cleared=0;for(let y=17;y>=0;y--)if(grid[y].every(Boolean)){grid.splice(y,1);grid.unshift(Array(10).fill(0));cleared++;y++;}if(cleared){add(cleared*cleared*100);burst(450,250,'#ffe16b');}else sfx(180);spawnBlock();if(collideBlock(objects[0],objects[0].x,objects[0].y))over=true;}
+ function clickAt(x,y,button){
+  if(over)return;
+  if(mode==='jelly'){let i=objects.findIndex(o=>Math.hypot(o.x-x,o.y-y)<o.r+10);if(i>=0){let o=objects.splice(i,1)[0];add(10);burst(o.x,o.y,colors[o.c]);objects.push({x:rand(100,800),y:rand(90,370),r:32,c:Math.floor(rand(0,6)),vx:rand(-120,120),vy:rand(-100,100)});}}
+  if(mode==='pipe'){let gx=Math.round((x-225)/75),gy=Math.round((y-115)/75);if(grid[gy]?.[gx]){grid[gy][gx].turn=(grid[gy][gx].turn+1)%4;add(1);if(grid.every(row=>row.every(p=>p.turn===0||p.type==='source'||p.type==='exit'))){$('mgStatus').textContent='Flow connected! Keep rotating to solve the board.';}}}
+  if(mode==='stack'){let left=Math.max(offset,stackRows[stackRows.length-1].x),right=Math.min(offset+stackW,stackRows[stackRows.length-1].x+stackRows[stackRows.length-1].w),w=right-left;if(w<18){over=true;return;}stackW=w;stackRows.push({x:left,w,y:stackY});stackY-=23;add(Math.max(1,Math.round(w/12)));offset=0;stackDir=1;if(stackY<115){stackY=420;stackRows=[{x:330,w:stackW,y:460}];level++;$('mgStatus').textContent='Tower level '+level+'!';}}
+  if(mode==='bubble'){let gx=Math.round((x-225)/50),gy=Math.round((y-90)/48);if(grid[gy]?.[gx]!==null&&grid[gy]?.[gx]!==undefined){let target=grid[gy][gx],todo=[[gx,gy]],seen=new Set(),group=[];while(todo.length){let [xx,yy]=todo.pop(),key=xx+','+yy;if(seen.has(key)||xx<0||xx>=10||yy<0||yy>=8||grid[yy][xx]!==target)continue;seen.add(key);group.push([xx,yy]);todo.push([xx+1,yy],[xx-1,yy],[xx,yy+1],[xx,yy-1]);}if(group.length>=2){group.forEach(([xx,yy])=>grid[yy][xx]=null);add(group.length*group.length*5);burst(x,y,colors[target]);}}}
+  if(mode==='mine'){let gx=Math.round((x-225)/46),gy=Math.round((y-80)/47),a=grid[gy]?.[gx];if(a){if(button===2){a.flag=!a.flag;}else if(!a.flag&&!a.open){a.open=true;if(a.mine){over=true;$('mgStatus').textContent='You found a hazard! Restart to try again.';}else if(a.gem){add(25);a.gem=false;}else add(1);if(grid.flat().filter(v=>!v.mine&&v.open).length>=68){add(250);$('mgStatus').textContent='Minefield cleared!';}}}}
+  if(mode==='fruit'){let gx=Math.round((x-250)/65),gy=Math.round((y-115)/67);if(grid[gy]?.[gx]!==null&&grid[gy]?.[gx]!==undefined){let cell=gy*7+gx;if(selected.length===0)selected=[cell];else{let a=selected[0],ax=a%7,ay=Math.floor(a/7);if(Math.abs(ax-gx)+Math.abs(ay-gy)===1&&grid[ay][ax]===grid[gy][gx]){grid[ay][ax]=null;grid[gy][gx]=Math.min(5,grid[gy][gx]+1);add(30);burst(x,y,'#ffcb66');}selected=[];}}}
+  if(mode==='memory'&&!memoryLock){let i=Math.floor((y-85)/110)*4+Math.floor((x-165)/150);if(i>=0&&i<16&&!objects.includes(i)&&!selected.includes(i)){selected.push(i);if(selected.length===2){turn++;if(grid[selected[0]]===grid[selected[1]]){objects.push(...selected);add(50);selected=[];if(objects.length===16){$('mgStatus').textContent='All monsters matched! Amazing!';add(200);}}else{memoryLock=true;setTimeout(()=>{selected=[];memoryLock=false;},650);}}}}
+ }
+ function pointerPos(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
+ canvas.addEventListener('pointerdown',e=>{let p=pointerPos(e);pointer=p;pointer.down=true;if(mode==='block'){let col=Math.floor((p.x-230)/44);if(col>=0&&col<10){let b=objects[0];while(b&&b.x!==col&&!collideBlock(b,b.x+(col>b.x?1:-1),b.y))b.x+=col>b.x?1:-1;}}else clickAt(p.x,p.y, e.button);});
+ canvas.addEventListener('pointermove',e=>{let p=pointerPos(e);pointer=p;if(mode==='coin'&&pointer.down)player.x=clamp(p.x,55,845);});
+ canvas.addEventListener('pointerup',()=>pointer.down=false);
+ canvas.addEventListener('contextmenu',e=>{e.preventDefault();let p=pointerPos(e);clickAt(p.x,p.y,2);});
+ const kd=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(e.code==='Space'){if(mode==='block'){let b=objects[0];while(b&&!collideBlock(b,b.x,b.y+1))b.y++;lockBlock();}if(mode==='stack')clickAt(450,250,0);}};
+ const ku=e=>keys[e.code]=false;window.addEventListener('keydown',kd);window.addEventListener('keyup',ku);
+ function update(dt){
+  t+=dt;
+  if(mode==='block'){let b=objects[0];if(b&&Math.floor(t*1.2)!==Math.floor((t-dt)*1.2)){if(!collideBlock(b,b.x,b.y+1))b.y++;else lockBlock();}}
+  if(mode==='jelly')objects.forEach(o=>{o.x+=o.vx*dt;o.y+=o.vy*dt;o.vx+=(rand(-1,1)*80)*dt;o.vy+=(rand(-1,1)*80)*dt;if(o.x<o.r||o.x>W-o.r)o.vx*=-1;if(o.y<70||o.y>410)o.vy*=-1;o.vx=clamp(o.vx,-160,160);o.vy=clamp(o.vy,-160,160);});
+  if(mode==='coin'){player.x+=(Number(keys.ArrowRight||keys.KeyD)-Number(keys.ArrowLeft||keys.KeyA))*420*dt;player.x=clamp(player.x,60,840);objects.forEach(o=>o.y+=o.v*dt);objects=objects.filter(o=>{if(o.y>H+30){if(!o.junk){}spawnCoin();return false;}if(Math.abs(o.x-player.x)<68&&Math.abs(o.y-player.y)<26){if(o.junk){over=true;$('mgStatus').textContent='Oops — you caught junk!';}else{add(10);burst(o.x,o.y,'#ffd65a');}spawnCoin();return false;}return true;});}
+  if(mode==='parking'){let speed=220*(keys.ShiftLeft?.55:1);player.x+=(Number(keys.ArrowRight||keys.KeyD)-Number(keys.ArrowLeft||keys.KeyA))*speed*dt;player.y+=(Number(keys.ArrowDown||keys.KeyS)-Number(keys.ArrowUp||keys.KeyW))*speed*dt;player.x=clamp(player.x,45,855);player.y=clamp(player.y,45,495);if(player.x>785&&player.y>420){add(200);over=true;$('mgStatus').textContent='Perfect parking! You escaped.';}if(objects.some(o=>player.x>o.x-30&&player.x<o.x+o.w+30&&player.y>o.y-25&&player.y<o.y+o.h+25)){player.x=125;player.y=455;$('mgStatus').textContent='Blocked! Find another route.';}}
+  if(mode==='stack'){offset+=stackDir*330*dt;if(offset<120||offset+stackW>780)stackDir*=-1;}
+  if(mode==='mine'||mode==='bubble'||mode==='fruit'||mode==='memory'||mode==='pipe'||mode==='jelly'||mode==='parking'){}
+  particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;});particles=particles.filter(p=>p.life>0);
+ }
+ function loop(now){if(!running)return;let dt=Math.min(.04,(now-(last||now))/1000);last=now;if(!over)update(dt);draw();raf=requestAnimationFrame(loop);}
+ $('mgReset').onclick=()=>{cancelAnimationFrame(raf);resetBase();last=performance.now();raf=requestAnimationFrame(loop);};
+ resetBase();last=performance.now();raf=requestAnimationFrame(loop);
+ miniCleanup=()=>{running=false;cancelAnimationFrame(raf);window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);canvas.removeEventListener('pointerdown',()=>{});};
+}
 
 function startArcadeGame(area,mode){
  const isSky=mode==='sky',name=isSky?'SKYBOUND':'DRIFT CIRCUIT';
